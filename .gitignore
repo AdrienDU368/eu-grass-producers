@@ -1,0 +1,24 @@
+# Secrets et variables locales
+.env
+.env.*
+!.env.example
+
+# Exports temporaires et données (R14)
+site/.data/
+*.sqlite
+*.db
+
+# Dépendances et builds
+node_modules/
+site/dist/
+site/.astro/
+worker/.wrangler/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
