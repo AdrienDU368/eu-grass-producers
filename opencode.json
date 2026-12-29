@@ -6,12 +6,12 @@
     "plan": {
       "description": "Architecte : lit les specs, verrouille le schéma SQL et les modèles, audite les tests",
       "model": "opencode/deepseek-v4.1-flash-free",
-      "steps": 25
+      "steps": 300
     },
     "build": {
       "description": "Exécutant : site Astro et MapLibre, Worker Cloudflare, robots Python, 6 langues, tests",
       "model": "opencode/muse-ember-1.1-free",
-      "steps": 25
+      "steps": 300
     }
   }
 }
