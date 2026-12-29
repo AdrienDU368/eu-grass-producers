@@ -1,0 +1,1969 @@
+[
+ {
+  "nuts2_code": "AT11",
+  "country_code": "AT",
+  "name": "Burgenland",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "AT12",
+  "country_code": "AT",
+  "name": "Niederösterreich",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "AT13",
+  "country_code": "AT",
+  "name": "Wien",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "AT21",
+  "country_code": "AT",
+  "name": "Kärnten",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "AT22",
+  "country_code": "AT",
+  "name": "Steiermark",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "AT31",
+  "country_code": "AT",
+  "name": "Oberösterreich",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "AT32",
+  "country_code": "AT",
+  "name": "Salzburg",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "AT33",
+  "country_code": "AT",
+  "name": "Tirol",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "AT34",
+  "country_code": "AT",
+  "name": "Vorarlberg",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "BE10",
+  "country_code": "BE",
+  "name": "Région de Bruxelles-Capitale/ Brussels Hoofdstedelijk Gewest",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "BE21",
+  "country_code": "BE",
+  "name": "Prov. Antwerpen",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "BE22",
+  "country_code": "BE",
+  "name": "Prov. Limburg (BE)",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "BE23",
+  "country_code": "BE",
+  "name": "Prov. Oost-Vlaanderen",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "BE24",
+  "country_code": "BE",
+  "name": "Prov. Vlaams-Brabant",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "BE25",
+  "country_code": "BE",
+  "name": "Prov. West-Vlaanderen",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "BE31",
+  "country_code": "BE",
+  "name": "Prov. Brabant wallon",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "BE32",
+  "country_code": "BE",
+  "name": "Prov. Hainaut",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "BE33",
+  "country_code": "BE",
+  "name": "Prov. Liège",
+  "languages": [
+   "fr",
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "BE34",
+  "country_code": "BE",
+  "name": "Prov. Luxembourg (BE)",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "BE35",
+  "country_code": "BE",
+  "name": "Prov. Namur",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "BG31",
+  "country_code": "BG",
+  "name": "Severozapaden",
+  "languages": [
+   "bg"
+  ]
+ },
+ {
+  "nuts2_code": "BG32",
+  "country_code": "BG",
+  "name": "Severen tsentralen",
+  "languages": [
+   "bg"
+  ]
+ },
+ {
+  "nuts2_code": "BG33",
+  "country_code": "BG",
+  "name": "Severoiztochen",
+  "languages": [
+   "bg"
+  ]
+ },
+ {
+  "nuts2_code": "BG34",
+  "country_code": "BG",
+  "name": "Yugoiztochen",
+  "languages": [
+   "bg"
+  ]
+ },
+ {
+  "nuts2_code": "BG41",
+  "country_code": "BG",
+  "name": "Yugozapaden",
+  "languages": [
+   "bg"
+  ]
+ },
+ {
+  "nuts2_code": "BG42",
+  "country_code": "BG",
+  "name": "Yuzhen tsentralen",
+  "languages": [
+   "bg"
+  ]
+ },
+ {
+  "nuts2_code": "CY00",
+  "country_code": "CY",
+  "name": "Kýpros",
+  "languages": [
+   "el",
+   "en"
+  ]
+ },
+ {
+  "nuts2_code": "CZ01",
+  "country_code": "CZ",
+  "name": "Praha",
+  "languages": [
+   "cs"
+  ]
+ },
+ {
+  "nuts2_code": "CZ02",
+  "country_code": "CZ",
+  "name": "Střední Čechy",
+  "languages": [
+   "cs"
+  ]
+ },
+ {
+  "nuts2_code": "CZ03",
+  "country_code": "CZ",
+  "name": "Jihozápad",
+  "languages": [
+   "cs"
+  ]
+ },
+ {
+  "nuts2_code": "CZ04",
+  "country_code": "CZ",
+  "name": "Severozápad",
+  "languages": [
+   "cs"
+  ]
+ },
+ {
+  "nuts2_code": "CZ05",
+  "country_code": "CZ",
+  "name": "Severovýchod",
+  "languages": [
+   "cs"
+  ]
+ },
+ {
+  "nuts2_code": "CZ06",
+  "country_code": "CZ",
+  "name": "Jihovýchod",
+  "languages": [
+   "cs"
+  ]
+ },
+ {
+  "nuts2_code": "CZ07",
+  "country_code": "CZ",
+  "name": "Střední Morava",
+  "languages": [
+   "cs"
+  ]
+ },
+ {
+  "nuts2_code": "CZ08",
+  "country_code": "CZ",
+  "name": "Moravskoslezsko",
+  "languages": [
+   "cs"
+  ]
+ },
+ {
+  "nuts2_code": "DE11",
+  "country_code": "DE",
+  "name": "Stuttgart",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE12",
+  "country_code": "DE",
+  "name": "Karlsruhe",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE13",
+  "country_code": "DE",
+  "name": "Freiburg",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE14",
+  "country_code": "DE",
+  "name": "Tübingen",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE21",
+  "country_code": "DE",
+  "name": "Oberbayern",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE22",
+  "country_code": "DE",
+  "name": "Niederbayern",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE23",
+  "country_code": "DE",
+  "name": "Oberpfalz",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE24",
+  "country_code": "DE",
+  "name": "Oberfranken",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE25",
+  "country_code": "DE",
+  "name": "Mittelfranken",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE26",
+  "country_code": "DE",
+  "name": "Unterfranken",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE27",
+  "country_code": "DE",
+  "name": "Schwaben",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE30",
+  "country_code": "DE",
+  "name": "Berlin",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE40",
+  "country_code": "DE",
+  "name": "Brandenburg",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE50",
+  "country_code": "DE",
+  "name": "Bremen",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE60",
+  "country_code": "DE",
+  "name": "Hamburg",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE71",
+  "country_code": "DE",
+  "name": "Darmstadt",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE72",
+  "country_code": "DE",
+  "name": "Gießen",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE73",
+  "country_code": "DE",
+  "name": "Kassel",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE80",
+  "country_code": "DE",
+  "name": "Mecklenburg-Vorpommern",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE91",
+  "country_code": "DE",
+  "name": "Braunschweig",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE92",
+  "country_code": "DE",
+  "name": "Hannover",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE93",
+  "country_code": "DE",
+  "name": "Lüneburg",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DE94",
+  "country_code": "DE",
+  "name": "Weser-Ems",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEA1",
+  "country_code": "DE",
+  "name": "Düsseldorf",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEA2",
+  "country_code": "DE",
+  "name": "Köln",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEA3",
+  "country_code": "DE",
+  "name": "Münster",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEA4",
+  "country_code": "DE",
+  "name": "Detmold",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEA5",
+  "country_code": "DE",
+  "name": "Arnsberg",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEB1",
+  "country_code": "DE",
+  "name": "Koblenz",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEB2",
+  "country_code": "DE",
+  "name": "Trier",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEB3",
+  "country_code": "DE",
+  "name": "Rheinhessen-Pfalz",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEC0",
+  "country_code": "DE",
+  "name": "Saarland",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DED2",
+  "country_code": "DE",
+  "name": "Dresden",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DED4",
+  "country_code": "DE",
+  "name": "Chemnitz",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DED5",
+  "country_code": "DE",
+  "name": "Leipzig",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEE0",
+  "country_code": "DE",
+  "name": "Sachsen-Anhalt",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEF0",
+  "country_code": "DE",
+  "name": "Schleswig-Holstein",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DEG0",
+  "country_code": "DE",
+  "name": "Thüringen",
+  "languages": [
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "DK01",
+  "country_code": "DK",
+  "name": "Hovedstaden",
+  "languages": [
+   "da"
+  ]
+ },
+ {
+  "nuts2_code": "DK02",
+  "country_code": "DK",
+  "name": "Sjælland",
+  "languages": [
+   "da"
+  ]
+ },
+ {
+  "nuts2_code": "DK03",
+  "country_code": "DK",
+  "name": "Syddanmark",
+  "languages": [
+   "da"
+  ]
+ },
+ {
+  "nuts2_code": "DK04",
+  "country_code": "DK",
+  "name": "Midtjylland",
+  "languages": [
+   "da"
+  ]
+ },
+ {
+  "nuts2_code": "DK05",
+  "country_code": "DK",
+  "name": "Nordjylland",
+  "languages": [
+   "da"
+  ]
+ },
+ {
+  "nuts2_code": "EE00",
+  "country_code": "EE",
+  "name": "Eesti",
+  "languages": [
+   "et"
+  ]
+ },
+ {
+  "nuts2_code": "ES11",
+  "country_code": "ES",
+  "name": "Galicia",
+  "languages": [
+   "es",
+   "gl"
+  ]
+ },
+ {
+  "nuts2_code": "ES12",
+  "country_code": "ES",
+  "name": "Principado de Asturias",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES13",
+  "country_code": "ES",
+  "name": "Cantabria",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES21",
+  "country_code": "ES",
+  "name": "País Vasco",
+  "languages": [
+   "es",
+   "eu"
+  ]
+ },
+ {
+  "nuts2_code": "ES22",
+  "country_code": "ES",
+  "name": "Comunidad Foral de Navarra",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES23",
+  "country_code": "ES",
+  "name": "La Rioja",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES24",
+  "country_code": "ES",
+  "name": "Aragón",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES30",
+  "country_code": "ES",
+  "name": "Comunidad de Madrid",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES41",
+  "country_code": "ES",
+  "name": "Castilla y León",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES42",
+  "country_code": "ES",
+  "name": "Castilla-La Mancha",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES43",
+  "country_code": "ES",
+  "name": "Extremadura",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES51",
+  "country_code": "ES",
+  "name": "Cataluña",
+  "languages": [
+   "es",
+   "ca"
+  ]
+ },
+ {
+  "nuts2_code": "ES52",
+  "country_code": "ES",
+  "name": "Comunitat Valenciana",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES53",
+  "country_code": "ES",
+  "name": "Illes Balears",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES61",
+  "country_code": "ES",
+  "name": "Andalucía",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES62",
+  "country_code": "ES",
+  "name": "Región de Murcia",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES63",
+  "country_code": "ES",
+  "name": "Ciudad de Ceuta",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES64",
+  "country_code": "ES",
+  "name": "Ciudad de Melilla",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "ES70",
+  "country_code": "ES",
+  "name": "Canarias",
+  "languages": [
+   "es"
+  ]
+ },
+ {
+  "nuts2_code": "FI19",
+  "country_code": "FI",
+  "name": "Länsi-Suomi",
+  "languages": [
+   "fi",
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "FI1B",
+  "country_code": "FI",
+  "name": "Helsinki-Uusimaa",
+  "languages": [
+   "fi",
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "FI1C",
+  "country_code": "FI",
+  "name": "Etelä-Suomi",
+  "languages": [
+   "fi",
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "FI1D",
+  "country_code": "FI",
+  "name": "Pohjois- ja Itä-Suomi",
+  "languages": [
+   "fi",
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "FI20",
+  "country_code": "FI",
+  "name": "Åland",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "FR10",
+  "country_code": "FR",
+  "name": "Ile-de-France",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRB0",
+  "country_code": "FR",
+  "name": "Centre — Val de Loire",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRC1",
+  "country_code": "FR",
+  "name": "Bourgogne",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRC2",
+  "country_code": "FR",
+  "name": "Franche-Comté",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRD1",
+  "country_code": "FR",
+  "name": "Basse-Normandie",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRD2",
+  "country_code": "FR",
+  "name": "Haute-Normandie",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRE1",
+  "country_code": "FR",
+  "name": "Nord-Pas de Calais",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRE2",
+  "country_code": "FR",
+  "name": "Picardie",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRF1",
+  "country_code": "FR",
+  "name": "Alsace",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRF2",
+  "country_code": "FR",
+  "name": "Champagne-Ardenne",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRF3",
+  "country_code": "FR",
+  "name": "Lorraine",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRG0",
+  "country_code": "FR",
+  "name": "Pays de la Loire",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRH0",
+  "country_code": "FR",
+  "name": "Bretagne",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRI1",
+  "country_code": "FR",
+  "name": "Aquitaine",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRI2",
+  "country_code": "FR",
+  "name": "Limousin",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRI3",
+  "country_code": "FR",
+  "name": "Poitou-Charentes",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRJ1",
+  "country_code": "FR",
+  "name": "Languedoc-Roussillon",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRJ2",
+  "country_code": "FR",
+  "name": "Midi-Pyrénées",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRK1",
+  "country_code": "FR",
+  "name": "Auvergne",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRK2",
+  "country_code": "FR",
+  "name": "Rhône-Alpes",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRL0",
+  "country_code": "FR",
+  "name": "Provence-Alpes-Côte d’Azur",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRM0",
+  "country_code": "FR",
+  "name": "Corse",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRY1",
+  "country_code": "FR",
+  "name": "Guadeloupe",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRY2",
+  "country_code": "FR",
+  "name": "Martinique",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRY3",
+  "country_code": "FR",
+  "name": "Guyane",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRY4",
+  "country_code": "FR",
+  "name": "La Réunion",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "FRY5",
+  "country_code": "FR",
+  "name": "Mayotte",
+  "languages": [
+   "fr"
+  ]
+ },
+ {
+  "nuts2_code": "EL30",
+  "country_code": "GR",
+  "name": "Attiki",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL41",
+  "country_code": "GR",
+  "name": "Voreio Aigaio",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL42",
+  "country_code": "GR",
+  "name": "Notio Aigaio",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL43",
+  "country_code": "GR",
+  "name": "Kriti",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL51",
+  "country_code": "GR",
+  "name": "Anatoliki Makedonia, Thraki",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL52",
+  "country_code": "GR",
+  "name": "Kentriki Makedonia",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL53",
+  "country_code": "GR",
+  "name": "Dytiki Makedonia",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL54",
+  "country_code": "GR",
+  "name": "Ipeiros",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL61",
+  "country_code": "GR",
+  "name": "Thessalia",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL62",
+  "country_code": "GR",
+  "name": "Ionia Nisia",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL63",
+  "country_code": "GR",
+  "name": "Dytiki Elláda",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL64",
+  "country_code": "GR",
+  "name": "Sterea Elláda",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "EL65",
+  "country_code": "GR",
+  "name": "Peloponnisos",
+  "languages": [
+   "el"
+  ]
+ },
+ {
+  "nuts2_code": "HR02",
+  "country_code": "HR",
+  "name": "Panonska Hrvatska",
+  "languages": [
+   "hr"
+  ]
+ },
+ {
+  "nuts2_code": "HR03",
+  "country_code": "HR",
+  "name": "Jadranska Hrvatska",
+  "languages": [
+   "hr"
+  ]
+ },
+ {
+  "nuts2_code": "HR05",
+  "country_code": "HR",
+  "name": "Grad Zagreb",
+  "languages": [
+   "hr"
+  ]
+ },
+ {
+  "nuts2_code": "HR06",
+  "country_code": "HR",
+  "name": "Sjeverna Hrvatska",
+  "languages": [
+   "hr"
+  ]
+ },
+ {
+  "nuts2_code": "HU11",
+  "country_code": "HU",
+  "name": "Budapest",
+  "languages": [
+   "hu"
+  ]
+ },
+ {
+  "nuts2_code": "HU12",
+  "country_code": "HU",
+  "name": "Pest",
+  "languages": [
+   "hu"
+  ]
+ },
+ {
+  "nuts2_code": "HU21",
+  "country_code": "HU",
+  "name": "Közép-Dunántúl",
+  "languages": [
+   "hu"
+  ]
+ },
+ {
+  "nuts2_code": "HU22",
+  "country_code": "HU",
+  "name": "Nyugat-Dunántúl",
+  "languages": [
+   "hu"
+  ]
+ },
+ {
+  "nuts2_code": "HU23",
+  "country_code": "HU",
+  "name": "Dél-Dunántúl",
+  "languages": [
+   "hu"
+  ]
+ },
+ {
+  "nuts2_code": "HU31",
+  "country_code": "HU",
+  "name": "Észak-Magyarország",
+  "languages": [
+   "hu"
+  ]
+ },
+ {
+  "nuts2_code": "HU32",
+  "country_code": "HU",
+  "name": "Észak-Alföld",
+  "languages": [
+   "hu"
+  ]
+ },
+ {
+  "nuts2_code": "HU33",
+  "country_code": "HU",
+  "name": "Dél-Alföld",
+  "languages": [
+   "hu"
+  ]
+ },
+ {
+  "nuts2_code": "IE04",
+  "country_code": "IE",
+  "name": "Northern and Western",
+  "languages": [
+   "en",
+   "ga"
+  ]
+ },
+ {
+  "nuts2_code": "IE05",
+  "country_code": "IE",
+  "name": "Southern",
+  "languages": [
+   "en",
+   "ga"
+  ]
+ },
+ {
+  "nuts2_code": "IE06",
+  "country_code": "IE",
+  "name": "Eastern and Midland",
+  "languages": [
+   "en",
+   "ga"
+  ]
+ },
+ {
+  "nuts2_code": "ITC1",
+  "country_code": "IT",
+  "name": "Piemonte",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITC2",
+  "country_code": "IT",
+  "name": "Valle d’Aosta/Vallée d’Aoste",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITC3",
+  "country_code": "IT",
+  "name": "Liguria",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITC4",
+  "country_code": "IT",
+  "name": "Lombardia",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITF1",
+  "country_code": "IT",
+  "name": "Abruzzo",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITF2",
+  "country_code": "IT",
+  "name": "Molise",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITF3",
+  "country_code": "IT",
+  "name": "Campania",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITF4",
+  "country_code": "IT",
+  "name": "Puglia",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITF5",
+  "country_code": "IT",
+  "name": "Basilicata",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITF6",
+  "country_code": "IT",
+  "name": "Calabria",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITG1",
+  "country_code": "IT",
+  "name": "Sicilia",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITG2",
+  "country_code": "IT",
+  "name": "Sardegna",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITH1",
+  "country_code": "IT",
+  "name": "Provincia Autonoma di Bolzano/Bozen",
+  "languages": [
+   "it",
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "ITH2",
+  "country_code": "IT",
+  "name": "Provincia Autonoma di Trento",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITH3",
+  "country_code": "IT",
+  "name": "Veneto",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITH4",
+  "country_code": "IT",
+  "name": "Friuli-Venezia Giulia",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITH5",
+  "country_code": "IT",
+  "name": "Emilia-Romagna",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITI1",
+  "country_code": "IT",
+  "name": "Toscana",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITI2",
+  "country_code": "IT",
+  "name": "Umbria",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITI3",
+  "country_code": "IT",
+  "name": "Marche",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "ITI4",
+  "country_code": "IT",
+  "name": "Lazio",
+  "languages": [
+   "it"
+  ]
+ },
+ {
+  "nuts2_code": "LT01",
+  "country_code": "LT",
+  "name": "Sostinės regionas",
+  "languages": [
+   "lt"
+  ]
+ },
+ {
+  "nuts2_code": "LT02",
+  "country_code": "LT",
+  "name": "Vidurio ir vakarų Lietuvos regionas",
+  "languages": [
+   "lt"
+  ]
+ },
+ {
+  "nuts2_code": "LU00",
+  "country_code": "LU",
+  "name": "Luxembourg",
+  "languages": [
+   "fr",
+   "de"
+  ]
+ },
+ {
+  "nuts2_code": "LV00",
+  "country_code": "LV",
+  "name": "Latvija",
+  "languages": [
+   "lv"
+  ]
+ },
+ {
+  "nuts2_code": "MT00",
+  "country_code": "MT",
+  "name": "Malta",
+  "languages": [
+   "en",
+   "mt"
+  ]
+ },
+ {
+  "nuts2_code": "NL11",
+  "country_code": "NL",
+  "name": "Groningen",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL12",
+  "country_code": "NL",
+  "name": "Friesland (NL)",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL13",
+  "country_code": "NL",
+  "name": "Drenthe",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL21",
+  "country_code": "NL",
+  "name": "Overijssel",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL22",
+  "country_code": "NL",
+  "name": "Gelderland",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL23",
+  "country_code": "NL",
+  "name": "Flevoland",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL32",
+  "country_code": "NL",
+  "name": "Noord-Holland",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL34",
+  "country_code": "NL",
+  "name": "Zeeland",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL35",
+  "country_code": "NL",
+  "name": "Utrecht",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL36",
+  "country_code": "NL",
+  "name": "Zuid-Holland",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL41",
+  "country_code": "NL",
+  "name": "Noord-Brabant",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "NL42",
+  "country_code": "NL",
+  "name": "Limburg (NL)",
+  "languages": [
+   "nl"
+  ]
+ },
+ {
+  "nuts2_code": "PL21",
+  "country_code": "PL",
+  "name": "Małopolskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL22",
+  "country_code": "PL",
+  "name": "Śląskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL41",
+  "country_code": "PL",
+  "name": "Wielkopolskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL42",
+  "country_code": "PL",
+  "name": "Zachodniopomorskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL43",
+  "country_code": "PL",
+  "name": "Lubuskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL51",
+  "country_code": "PL",
+  "name": "Dolnośląskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL52",
+  "country_code": "PL",
+  "name": "Opolskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL61",
+  "country_code": "PL",
+  "name": "Kujawsko-pomorskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL62",
+  "country_code": "PL",
+  "name": "Warmińsko-mazurskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL63",
+  "country_code": "PL",
+  "name": "Pomorskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL71",
+  "country_code": "PL",
+  "name": "Łódzkie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL72",
+  "country_code": "PL",
+  "name": "Świętokrzyskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL81",
+  "country_code": "PL",
+  "name": "Lubelskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL82",
+  "country_code": "PL",
+  "name": "Podkarpackie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL84",
+  "country_code": "PL",
+  "name": "Podlaskie",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL91",
+  "country_code": "PL",
+  "name": "Warszawski stołeczny",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PL92",
+  "country_code": "PL",
+  "name": "Mazowiecki regionalny",
+  "languages": [
+   "pl"
+  ]
+ },
+ {
+  "nuts2_code": "PT11",
+  "country_code": "PT",
+  "name": "Norte",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "PT15",
+  "country_code": "PT",
+  "name": "Algarve",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "PT19",
+  "country_code": "PT",
+  "name": "Centro (PT)",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "PT1A",
+  "country_code": "PT",
+  "name": "Grande Lisboa",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "PT1B",
+  "country_code": "PT",
+  "name": "Península de Setúbal",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "PT1C",
+  "country_code": "PT",
+  "name": "Alentejo",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "PT1D",
+  "country_code": "PT",
+  "name": "Oeste e Vale do Tejo",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "PT20",
+  "country_code": "PT",
+  "name": "Região Autónoma dos Açores",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "PT30",
+  "country_code": "PT",
+  "name": "Região Autónoma da Madeira",
+  "languages": [
+   "pt"
+  ]
+ },
+ {
+  "nuts2_code": "RO11",
+  "country_code": "RO",
+  "name": "Nord-Vest",
+  "languages": [
+   "ro"
+  ]
+ },
+ {
+  "nuts2_code": "RO12",
+  "country_code": "RO",
+  "name": "Centru",
+  "languages": [
+   "ro"
+  ]
+ },
+ {
+  "nuts2_code": "RO21",
+  "country_code": "RO",
+  "name": "Nord-Est",
+  "languages": [
+   "ro"
+  ]
+ },
+ {
+  "nuts2_code": "RO22",
+  "country_code": "RO",
+  "name": "Sud-Est",
+  "languages": [
+   "ro"
+  ]
+ },
+ {
+  "nuts2_code": "RO31",
+  "country_code": "RO",
+  "name": "Sud-Muntenia",
+  "languages": [
+   "ro"
+  ]
+ },
+ {
+  "nuts2_code": "RO32",
+  "country_code": "RO",
+  "name": "Bucureşti-Ilfov",
+  "languages": [
+   "ro"
+  ]
+ },
+ {
+  "nuts2_code": "RO41",
+  "country_code": "RO",
+  "name": "Sud-Vest Oltenia",
+  "languages": [
+   "ro"
+  ]
+ },
+ {
+  "nuts2_code": "RO42",
+  "country_code": "RO",
+  "name": "Vest",
+  "languages": [
+   "ro"
+  ]
+ },
+ {
+  "nuts2_code": "SE11",
+  "country_code": "SE",
+  "name": "Stockholm",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "SE12",
+  "country_code": "SE",
+  "name": "Östra Mellansverige",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "SE21",
+  "country_code": "SE",
+  "name": "Småland med öarna",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "SE22",
+  "country_code": "SE",
+  "name": "Sydsverige",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "SE23",
+  "country_code": "SE",
+  "name": "Västsverige",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "SE31",
+  "country_code": "SE",
+  "name": "Norra Mellansverige",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "SE32",
+  "country_code": "SE",
+  "name": "Mellersta Norrland",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "SE33",
+  "country_code": "SE",
+  "name": "Övre Norrland",
+  "languages": [
+   "sv"
+  ]
+ },
+ {
+  "nuts2_code": "SI03",
+  "country_code": "SI",
+  "name": "Vzhodna Slovenija",
+  "languages": [
+   "sl"
+  ]
+ },
+ {
+  "nuts2_code": "SI04",
+  "country_code": "SI",
+  "name": "Zahodna Slovenija",
+  "languages": [
+   "sl"
+  ]
+ },
+ {
+  "nuts2_code": "SK01",
+  "country_code": "SK",
+  "name": "Bratislavský kraj",
+  "languages": [
+   "sk"
+  ]
+ },
+ {
+  "nuts2_code": "SK02",
+  "country_code": "SK",
+  "name": "Západné Slovensko",
+  "languages": [
+   "sk"
+  ]
+ },
+ {
+  "nuts2_code": "SK03",
+  "country_code": "SK",
+  "name": "Stredné Slovensko",
+  "languages": [
+   "sk"
+  ]
+ },
+ {
+  "nuts2_code": "SK04",
+  "country_code": "SK",
+  "name": "Východné Slovensko",
+  "languages": [
+   "sk"
+  ]
+ }
+]

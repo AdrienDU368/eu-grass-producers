@@ -1,0 +1,25 @@
+Subject: Question about feeding your animals [Ref: #EGP-{producer_id}]
+
+Hello,
+
+EU Grass Producers is a free directory of European livestock farms fed only on
+grass and hay. We found {farm_name} on {source_url}, where your e-mail address
+is published.
+
+Before any publication, could you please answer three questions, one sentence each?
+
+1. Are your animals fattened on grain before slaughter?
+2. Do they receive, at any other time of their life, grain, maize (including silage),
+   soy or concentrated feed?
+3. Is their diet made up only of grass, hay or grass silage (salt and minerals accepted)?
+   Please specify the species concerned.
+
+Without a reply from you, nothing will be published and we will not chase you.
+Your reply may be quoted on your listing, with its date.
+
+Do you know other 100% grass-fed farmers? Their name or website would help us.
+
+To stop being contacted or to request erasure of your data, reply "STOP".
+Origin and use of data: {privacy_url}
+
+{responsible_name}, EU Grass Producers

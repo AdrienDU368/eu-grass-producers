@@ -1,0 +1,39 @@
+---
+import { codeLabel, countryName, formatDate, t } from '../lib/i18n';
+import { isStale } from '../lib/freshness';
+import { freshnessText } from '../lib/freshness-text';
+import { producerPath } from '../lib/urls';
+import ValidationBadge from './ValidationBadge.astro';
+
+interface Props { lang: string; producer: any; distanceKm?: number }
+const { lang, producer: p, distanceKm } = Astro.props as Props;
+const stale = isStale(p.last_verified_at);
+const mapUrl = `/en/producers/?country=${p.country_code}`;
+---
+<li class="card">
+  <h3><a href={producerPath(lang, p.slug)}>{p.farm_name}</a></h3>
+  <p class="meta">
+    {[p.commune, p.region_name, countryName(lang, p.country_code)].filter(Boolean).join(' · ')}
+  </p>
+  <p>
+    {[...new Set([...(p.species ?? []).map((c: string) => codeLabel(lang, 'species', c)), ...(p.products ?? []).map((c: string) => codeLabel(lang, 'products', c))])].join(' · ') || t(lang, 'common.notSpecified')}
+  </p>
+  <ValidationBadge lang={lang} mode={p.validation_mode} />
+  {p.last_verified_at && (
+    <p class="note">
+      <span data-freshness={p.last_verified_at}>{freshnessText(lang, p.last_verified_at)}</span>
+      {' '}({formatDate(lang, p.last_verified_at)})
+      {stale && <span class="stale">{t(lang, 'producer.stale')}</span>}
+    </p>
+  )}
+  {typeof distanceKm === 'number' && <p class="note">{t(lang, 'directory.distanceTpl', { km: Math.round(distanceKm) })}</p>}
+  {p.lat == null && <p class="note">{t(lang, 'directory.noGpsNote')}</p>}
+  {p.last_written_confirmation_at && (
+    <p class="note">{t(lang, 'producer.lastWritten')}: {formatDate(lang, p.last_written_confirmation_at)}</p>
+  )}
+  <p class="actions">
+    <a class="btn btn-secondary" href={producerPath(lang, p.slug)}>{t(lang, 'directory.viewFarmTpl', { name: p.farm_name })}</a>
+    <button type="button" class="btn btn-secondary" data-compare={p.slug} aria-pressed="false">{t(lang, 'directory.compare')}</button>
+  </p>
+  <span class="visually-hidden" data-map-link={mapUrl}></span>
+</li>

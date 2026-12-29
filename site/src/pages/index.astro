@@ -1,0 +1,45 @@
+---
+import '../styles/base.css';
+import { SITE_NAME, SITE_URL, LANGUAGES } from '../config/site';
+import { t } from '../lib/i18n';
+import { langPath } from '../lib/urls';
+const lang = 'fr';
+const native: Record<string, string> = { fr: 'Français', en: 'English', de: 'Deutsch', nl: 'Nederlands', es: 'Español', it: 'Italiano' };
+const title = t(lang, 'meta.chooseTitle');
+const desc = t(lang, 'meta.chooseDesc');
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={`${SITE_URL}/`} />
+    {LANGUAGES.map((l) => <link rel="alternate" hreflang={l} href={`${SITE_URL}${langPath(l, '/')}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={`${SITE_URL}/og/fr.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang, 'nav.skip')}</a>
+    <main id="main">
+      <section class="band band-warm">
+        <div class="wrap">
+          <p class="wordmark">{SITE_NAME}</p>
+          <h1 class="rule">{t(lang, 'nav.language')}</h1>
+          <p class="lead">{desc}</p>
+          <ul class="lang-choice">
+            {LANGUAGES.map((l) => (
+              <li><a href={langPath(l, '/')} hreflang={l} lang={l}>{native[l]}</a></li>
+            ))}
+          </ul>
+          <p class="note" style="margin-top:16px">{t(lang, 'home.lead')}</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

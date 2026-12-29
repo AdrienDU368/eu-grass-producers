@@ -1,0 +1,26 @@
+Asunto: Pregunta sobre la alimentación de sus animales [Ref: #EGP-{producer_id}]
+
+Hola:
+
+EU Grass Producers es un directorio gratuito de explotaciones ganaderas europeas
+alimentadas únicamente con pasto y heno. Descubrimos {farm_name} en {source_url},
+donde su dirección de correo electrónico está publicada.
+
+Antes de cualquier publicación, ¿podría responder a tres preguntas, con una frase cada una?
+
+1. ¿Se engorda a sus animales con cereales antes del sacrificio?
+2. ¿Reciben, en otro momento de su vida, cereales, maíz (incluido el ensilado),
+   soja o piensos concentrados?
+3. ¿Su alimentación se compone únicamente de pasto, heno o ensilado de hierba
+   (sal y minerales aceptados)?
+   Indique las especies afectadas.
+
+Sin respuesta por su parte, no se publicará nada y no insistiremos.
+Su respuesta podrá citarse en su ficha, con su fecha.
+
+¿Conoce a otros ganaderos 100 % a pasto? Su nombre o su sitio nos ayudaría.
+
+Para dejar de ser contactado o pedir la supresión de sus datos, responda «STOP».
+Origen y uso de los datos: {privacy_url}
+
+{responsible_name}, EU Grass Producers

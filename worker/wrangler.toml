@@ -1,0 +1,32 @@
+# Worker Cloudflare — EU Grass Producers (formulaires + /admin, docs_init 05 §13/§17)
+# Le Worker ne fait jamais d'IA ni de lecture de site : requêtes Neon courtes seulement.
+name = "eu-grass-producers-worker"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Domaine de production (à décommenter/adresser au domaine du site, avec une route
+# du même zone pour exposer /api/* et /admin/* depuis le site statique) :
+# routes = [
+#   { pattern = "example.eu/api/*", zone_name = "example.eu" },
+#   { pattern = "example.eu/admin/*", zone_name = "example.eu" },
+# ]
+
+# Variables NON secrètes.
+[vars]
+# Dépôt GitHub « owner/repo » utilisé pour les déclenchements (dispatch).
+# À remplacer par la vraie valeur AVANT le premier déploiement :
+# GITHUB_REPO = "owner/eu-grass-producers"
+# Branche des workflows déclenchés :
+# GITHUB_REF = "main"
+
+# Secrets à créer avec `wrangler secret put <NOM>` (jamais en clair dans le dépôt, R14/R19) :
+#   DATABASE_URL_WORKER      — URL Postgres Neon, rôle egp_worker
+#   TURNSTILE_SECRET_KEY     — vérification Turnstile côté serveur
+#   GITHUB_OAUTH_CLIENT_ID   — application OAuth GitHub (lecture utilisateur)
+#   GITHUB_OAUTH_CLIENT_SECRET
+#   ADMIN_GITHUB_ID          — identifiant numérique du seul compte administrateur accepté
+#   SESSION_SECRET           — signature des cookies de session, d'état OAuth et CSRF
+#   GITHUB_DISPATCH_TOKEN    — jeton limité à ce dépôt (actions), aucun contenu sensible
+#   HASH_PEPPER              — HMAC-SHA-256 des empreintes (visiteur, e-mails, domaines, jetons)
+#   GITHUB_REPO peut aussi être mis en secret si souhaité (voir ci-dessus).

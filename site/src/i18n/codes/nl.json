@@ -1,0 +1,13 @@
+{
+  "species": { "BOVIN": "Runderen (koeien, ossen, kalveren)", "OVIN": "Schapen", "CAPRIN": "Geiten", "AUTRE_HERBIVORE": "Ander herbivoor" },
+  "products": { "VIANDE": "Vlees", "LAIT": "Melk", "FROMAGE": "Kaas", "AUTRE_PRODUIT": "Ander product" },
+  "farming_modes": { "PATURAGE_TOUTE_ANNEE": "Begrazing het hele jaar", "PATURAGE_SAISONNIER": "Seizoensgebonden begrazing", "PATURAGE_TOURNANT": "Rotatiebegrazing", "PRAIRIE_PERMANENTE": "Blijvend grasland" },
+  "validation_mode": { "EXPLICIT_WEB_PROOF": "Gepubliceerd bewijs", "EMAIL_CONFIRMED": "Schriftelijke verklaring van de producent", "STRICT_LABEL_CERTIFIED": "Geverifieerde certificering" },
+  "status": { "CANDIDATE": "Kandidaat", "PENDING_EMAIL": "Bevestiging in afwachting", "PUBLISHED": "Gepubliceerd", "REJECTED": "Afgewezen", "SUSPENDED": "Opgeschort" },
+  "tri_state": { "YES": "Ja", "NO": "Nee", "UNKNOWN": "Niet vermeld" },
+  "farm_stay_types": { "CHAMBRE_HOTES": "Gastenkamers", "GITE": "Vakantiehuisje", "CAMPING": "Camping" },
+  "grain_policy": { "STRICTLY_FORBIDDEN": "Granen strikt verboden", "TOLERATED_OR_ALLOWED": "Granen toegestaan of gedoogd", "UNKNOWN": "Specificatie nog niet gecontroleerd" },
+  "email_verdict": { "CONFIRMED_100_GRASS": "Bevestigd 100% grasgevoerd", "USES_GRAIN_REJECTED": "Granen gebruikt: afgewezen", "AMBIGUOUS_NEEDS_HUMAN": "Dubbelzinnig: menselijke beoordeling" },
+  "queue_status": { "TODO": "Te verkennen", "IN_PROGRESS": "Verkenning bezig", "COMPLETED": "Verkend" },
+  "qualification_case": { "A": "Geval A", "B": "Geval B", "C": "Geval C", "REVIEW": "Menselijke beoordeling" }
+}

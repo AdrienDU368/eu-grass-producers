@@ -1,0 +1,42 @@
+---
+import { t } from '../lib/i18n';
+import { TURNSTILE_SITE_KEY } from '../config/site';
+interface Props { lang: string; presetKind?: string; presetSlug?: string }
+const { lang, presetKind, presetSlug } = Astro.props as Props;
+const kinds = ['CRITERIA_BREACH', 'CLOSED', 'CORRECTION', 'DIET_CHANGE', 'NEW_PRODUCER', 'REGISTER_MY_FARM', 'PROFILE_DELETION', 'REEVALUATION', 'IDEA'];
+---
+<form id="feedback-form" class="form-card" method="post" action="/api/feedback" data-thanks={t(lang, 'contribute.thanks')} data-error={t(lang, 'contribute.errorText')}>
+  <p>
+    <label for="f-kind">{t(lang, 'contribute.kindLabel')}</label>
+    <select id="f-kind" name="kind" required>
+      {kinds.map((k) => <option value={k} selected={presetKind === k}>{t(lang, `contribute.kinds.${k}`)}</option>)}
+    </select>
+  </p>
+  <p>
+    <label for="f-slug">{t(lang, 'contribute.slugLabel')}</label>
+    <input id="f-slug" name="slug" type="text" value={presetSlug ?? ''} />
+    <span class="note">{t(lang, 'contribute.slugHelp')}</span>
+  </p>
+  <p>
+    <label for="f-farm_name">{t(lang, 'contribute.farmNameLabel')}</label>
+    <input id="f-farm_name" name="farm_name" type="text" />
+  </p>
+  <p>
+    <label for="f-message">{t(lang, 'contribute.messageLabel')}</label>
+    <textarea id="f-message" name="message" required maxlength="4000"></textarea>
+    <span class="note">{t(lang, 'contribute.messageHelp')}</span>
+  </p>
+  <p>
+    <label for="f-contact">{t(lang, 'contribute.contactLabel')}</label>
+    <input id="f-contact" name="contact" type="email" />
+    <span class="note">{t(lang, 'contribute.contactHelp')}</span>
+  </p>
+  <p class="honeypot" aria-hidden="true">
+    <label for="f-website">{t(lang, 'contribute.honeypotLabel')}</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </p>
+  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div>
+  <p class="note">{t(lang, 'contribute.turnstileHint')}</p>
+  <p id="form-status" role="status"></p>
+  <p><button class="btn" type="submit">{t(lang, 'contribute.submit')}</button></p>
+</form>

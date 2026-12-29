@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContributionForm from '../../../components/ContributionForm.astro';
+import { t, langStaticPaths } from '../../../lib/i18n';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const presetKind = Astro.url.searchParams.get('kind') ?? undefined;
+const presetSlug = Astro.url.searchParams.get('slug') ?? undefined;
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.contributeTitle')} description={t(lang, 'meta.contributeDesc')} suffix="/contribute/">
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'contribute.title')}</h1>
+      <p class="lead">{t(lang, 'contribute.lead')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <ContributionForm lang={lang} presetKind={presetKind} presetSlug={presetSlug} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initFeedbackForm } from '../../../scripts/forms';
+  initFeedbackForm();
+</script>

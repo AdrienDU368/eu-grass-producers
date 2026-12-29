@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t, codes, countryName, langStaticPaths } from '../../../lib/i18n';
+import { COUNTRY_CODES } from '../../../lib/data';
+import { langPath } from '../../../lib/urls';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const c = codes(lang);
+const config = {
+  lang,
+  strings: {
+    removedNotice: t(lang, 'compare.removedNotice'),
+    notSpecified: t(lang, 'common.notSpecified'),
+    yes: t(lang, 'common.yes'),
+    no: t(lang, 'common.no'),
+    rowCountryRegion: t(lang, 'compare.rowCountryRegion'),
+    rowSpecies: t(lang, 'compare.rowSpecies'),
+    rowBreeds: t(lang, 'compare.rowBreeds'),
+    rowProducts: t(lang, 'compare.rowProducts'),
+    rowDiet: t(lang, 'compare.rowDiet'),
+    rowGrazing: t(lang, 'compare.rowGrazing'),
+    rowModes: t(lang, 'compare.rowModes'),
+    rowFinishing: t(lang, 'compare.rowFinishing'),
+    rowLabels: t(lang, 'compare.rowLabels'),
+    rowValidation: t(lang, 'compare.rowValidation'),
+    rowDates: t(lang, 'compare.rowDates'),
+    rowDirect: t(lang, 'compare.rowDirect'),
+    rowOnline: t(lang, 'compare.rowOnline'),
+    rowDelivery: t(lang, 'compare.rowDelivery'),
+    rowStay: t(lang, 'compare.rowStay'),
+  },
+  codes: { species: c.species, products: c.products, farming_modes: c.farming_modes, validation_mode: c.validation_mode },
+  countries: Object.fromEntries(COUNTRY_CODES.map((code) => [code, countryName(lang, code)])),
+};
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.compareTitle')} description={t(lang, 'meta.compareDesc')} suffix="/compare/" noindex={true}>
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'meta.compareTitle')}</h1>
+      <p class="lead">{t(lang, 'compare.lead')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div id="compare-root">
+        <p>
+          <label class="check-row" style="display:inline-flex">
+            <input type="checkbox" id="diff-only" />
+            <span>{t(lang, 'compare.differencesOnly')}</span>
+          </label>
+        </p>
+        <div id="compare-empty">
+          <h2>{t(lang, 'compare.emptyTitle')}</h2>
+          <p>{t(lang, 'compare.emptyText')}</p>
+          <p><a class="btn" href={langPath(lang, '/producers/')}>{t(lang, 'compare.chooseLink')}</a></p>
+        </div>
+        <div id="compare-table-wrap" class="table-scroll compare-scroll" hidden></div>
+        <p><a href={langPath(lang, '/producers/')}>{t(lang, 'compare.chooseLink')}</a></p>
+      </div>
+    </div>
+  </section>
+  <div id="compare-config" data-config={JSON.stringify(config)} hidden></div>
+</BaseLayout>
+
+<script>
+  import { initCompare } from '../../../scripts/compare';
+  void initCompare();
+</script>

@@ -1,0 +1,13 @@
+{
+  "species": { "BOVIN": "Bovini (mucche, buoi, vitelli)", "OVIN": "Ovini (pecore)", "CAPRIN": "Caprini (capre)", "AUTRE_HERBIVORE": "Altro erbivoro" },
+  "products": { "VIANDE": "Carne", "LAIT": "Latte", "FROMAGE": "Formaggio", "AUTRE_PRODUIT": "Altro prodotto" },
+  "farming_modes": { "PATURAGE_TOUTE_ANNEE": "Pascolo tutto l'anno", "PATURAGE_SAISONNIER": "Pascolo stagionale", "PATURAGE_TOURNANT": "Pascolo a rotazione", "PRAIRIE_PERMANENTE": "Prato permanente" },
+  "validation_mode": { "EXPLICIT_WEB_PROOF": "Prova pubblicata", "EMAIL_CONFIRMED": "Dichiarazione scritta del produttore", "STRICT_LABEL_CERTIFIED": "Certificazione verificata" },
+  "status": { "CANDIDATE": "Candidata", "PENDING_EMAIL": "In attesa di conferma", "PUBLISHED": "Pubblicata", "REJECTED": "Respinta", "SUSPENDED": "Sospesa" },
+  "tri_state": { "YES": "Sì", "NO": "No", "UNKNOWN": "Non specificato" },
+  "farm_stay_types": { "CHAMBRE_HOTES": "Camere per ospiti", "GITE": "Casa vacanze", "CAMPING": "Campeggio" },
+  "grain_policy": { "STRICTLY_FORBIDDEN": "Cereali severamente vietati", "TOLERATED_OR_ALLOWED": "Cereali tollerati o consentiti", "UNKNOWN": "Disciplinare non ancora verificato" },
+  "email_verdict": { "CONFIRMED_100_GRASS": "Confermato 100% erba", "USES_GRAIN_REJECTED": "Usa cereali: respinto", "AMBIGUOUS_NEEDS_HUMAN": "Ambiguo: revisione umana" },
+  "queue_status": { "TODO": "Da esplorare", "IN_PROGRESS": "Esplorazione in corso", "COMPLETED": "Esplorata" },
+  "qualification_case": { "A": "Caso A", "B": "Caso B", "C": "Caso C", "REVIEW": "Revisione umana" }
+}

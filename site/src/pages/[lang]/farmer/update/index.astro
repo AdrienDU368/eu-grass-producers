@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { t, langStaticPaths } from '../../../../lib/i18n';
+import { TURNSTILE_SITE_KEY } from '../../../../config/site';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const presetSlug = Astro.url.searchParams.get('slug') ?? '';
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.farmerUpdateTitle')} description={t(lang, 'meta.farmerUpdateDesc')} suffix="/farmer/update/" noindex={true}>
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'farmerUpdate.title')}</h1>
+      <p class="lead">{t(lang, 'farmerUpdate.lead')}</p>
+      <p>{t(lang, 'farmerUpdate.tokenHint')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{t(lang, 'farmerUpdate.requestBtn')}</h2>
+      <form id="magic-request-form" class="form-card" method="post" action="/api/magic/request" data-sent={t(lang, 'farmerUpdate.requestSent')}>
+        <p>
+          <label for="m-slug">{t(lang, 'farmerUpdate.slugLabel')}</label>
+          <input id="m-slug" name="slug" type="text" required value={presetSlug} />
+        </p>
+        <p>
+          <label for="m-email">{t(lang, 'farmerUpdate.emailLabel')}</label>
+          <input id="m-email" name="email" type="email" required />
+          <span class="note">{t(lang, 'farmerUpdate.emailHelp')}</span>
+        </p>
+        <p class="honeypot" aria-hidden="true">
+          <label for="m-website">{t(lang, 'contribute.honeypotLabel')}</label>
+          <input id="m-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </p>
+        <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div>
+        <p id="request-status" role="status"></p>
+        <p><button class="btn" type="submit">{t(lang, 'farmerUpdate.requestBtn')}</button></p>
+      </form>
+
+      <h2 style="margin-top:32px">{t(lang, 'farmerUpdate.submitBtn')}</h2>
+      <p id="no-token-note" role="status">
+        <strong>{t(lang, 'farmerUpdate.noTokenTitle')}.</strong> {t(lang, 'farmerUpdate.noTokenText')}
+      </p>
+      <form id="farmer-update-form" class="form-card" method="post" action="/api/magic/submit" data-sent={t(lang, 'farmerUpdate.sentOk')} data-error={t(lang, 'farmerUpdate.errorText')}>
+        <p>
+          <label for="u-slug">{t(lang, 'farmerUpdate.slugLabel')}</label>
+          <input id="u-slug" name="slug" type="text" required value={presetSlug} />
+        </p>
+        <p>
+          <label for="u-token">{t(lang, 'farmerUpdate.tokenLabel')}</label>
+          <input id="token-value" name="token" type="text" autocomplete="off" />
+        </p>
+        <p>
+          <label for="u-commune">{t(lang, 'farmerUpdate.communeLabel')}</label>
+          <input id="u-commune" name="commune" type="text" />
+        </p>
+        <p>
+          <label for="u-phone">{t(lang, 'farmerUpdate.phoneLabel')}</label>
+          <input id="u-phone" name="phone" type="tel" />
+        </p>
+        <p>
+          <label for="u-email">{t(lang, 'farmerUpdate.emailLabel')}</label>
+          <input id="u-email" name="email" type="email" />
+        </p>
+        <p>
+          <label for="u-website_url">{t(lang, 'farmerUpdate.siteLabel')}</label>
+          <input id="u-website_url" name="website_url" type="url" />
+        </p>
+        <p class="honeypot" aria-hidden="true">
+          <label for="u-website">{t(lang, 'contribute.honeypotLabel')}</label>
+          <input id="u-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </p>
+        <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div>
+        <p id="form-status" role="status"></p>
+        <p><button class="btn" type="submit">{t(lang, 'farmerUpdate.submitBtn')}</button></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initFarmerUpdate } from '../../../../scripts/forms';
+  initFarmerUpdate();
+</script>

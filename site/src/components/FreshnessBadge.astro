@@ -1,0 +1,18 @@
+---
+import { formatDate, t } from '../lib/i18n';
+import { isStale } from '../lib/freshness';
+import { freshnessText } from '../lib/freshness-text';
+interface Props { lang: string; iso: string | null | undefined; label?: string }
+const { lang, iso, label } = Astro.props as Props;
+const stale = isStale(iso);
+---
+{iso ? (
+  <p class="freshness">
+    {label && <>{label} : </>}
+    <span data-freshness={iso}>{freshnessText(lang, iso)}</span>
+    {' '}<span class="note">({t(lang, 'producer.checkedOnTpl', { date: formatDate(lang, iso) })})</span>
+    {stale && <span class="stale">{t(lang, 'producer.stale')}</span>}
+  </p>
+) : (
+  <p class="freshness">{label && <>{label} : </>}<span>{t(lang, 'common.notSpecified')}</span></p>
+)}

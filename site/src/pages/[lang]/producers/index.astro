@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProducerCard from '../../../components/ProducerCard.astro';
+import { t, codes, countryName, langStaticPaths } from '../../../lib/i18n';
+import { PUBLIC_PRODUCERS, REGIONS, COUNTRY_CODES } from '../../../lib/data';
+import { collectionLd } from '../../../lib/jsonld';
+import { MAP_STYLE_URL } from '../../../config/site';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const first24 = PUBLIC_PRODUCERS.slice(0, 24);
+const c = codes(lang);
+const speciesList = Object.keys(c.species);
+const productList = Object.keys(c.products);
+const modeList = Object.keys(c.farming_modes);
+const validationList = Object.keys(c.validation_mode);
+const stayTypeList = Object.keys(c.farm_stay_types);
+const regionsByCountry = new Map<string, typeof REGIONS>();
+for (const r of REGIONS) { const a = regionsByCountry.get(r.country_code) ?? []; a.push(r); regionsByCountry.set(r.country_code, a); }
+
+const strings = {
+  notSpecified: t(lang, 'common.notSpecified'),
+  directLabel: t(lang, 'directory.directLabel'),
+  onlineLabel: t(lang, 'directory.onlineLabel'),
+  deliveryLabel: t(lang, 'directory.deliveryLabel'),
+  stayLabel: t(lang, 'directory.stayLabel'),
+  removeFilterTpl: t(lang, 'common.removeFilterTpl'),
+  resultsTpl: t(lang, 'directory.resultsTpl'),
+  compare: t(lang, 'directory.compare'),
+  viewFarmTpl: t(lang, 'directory.viewFarmTpl'),
+  pageTpl: t(lang, 'directory.pageTpl'),
+  previous: t(lang, 'directory.previous'),
+  next: t(lang, 'directory.next'),
+  distanceTpl: t(lang, 'directory.distanceTpl'),
+  noGpsNote: t(lang, 'directory.noGpsNote'),
+  verifiedTpl: t(lang, 'producer.verifiedTpl'),
+  verifiedToday: t(lang, 'producer.verifiedToday'),
+  verifiedYesterday: t(lang, 'producer.verifiedYesterday'),
+  stale: t(lang, 'producer.stale'),
+  nearestTpl: t(lang, 'directory.nearestTpl'),
+  tryLarger: t(lang, 'directory.tryLarger'),
+  choosePointHint: t(lang, 'directory.choosePointHint'),
+  geoDenied: t(lang, 'directory.geoDenied'),
+  geoUnavailable: t(lang, 'directory.geoUnavailable'),
+};
+const config = {
+  lang,
+  strings,
+  codes: { species: c.species, products: c.products, farming_modes: c.farming_modes, validation_mode: c.validation_mode, farm_stay_types: c.farm_stay_types },
+  countries: Object.fromEntries(COUNTRY_CODES.map((code) => [code, countryName(lang, code)])),
+  mapStyleUrl: MAP_STYLE_URL,
+};
+const legendModes = [
+  { mode: 'EXPLICIT_WEB_PROOF', cls: 'proof proof-web' },
+  { mode: 'EMAIL_CONFIRMED', cls: 'proof proof-email' },
+  { mode: 'STRICT_LABEL_CERTIFIED', cls: 'proof proof-label' },
+];
+const shortcuts = [
+  { label: t(lang, 'directory.shortcutEurope'), fly: '10,48,3' },
+  { label: t(lang, 'directory.shortcutOverseas'), fly: '-61,15,5' },
+  { label: t(lang, 'directory.shortcutCanary'), fly: '-15.8,28.2,6' },
+  { label: t(lang, 'directory.shortcutAzores'), fly: '-28,38.6,7' },
+  { label: t(lang, 'directory.shortcutMadeira'), fly: '-17,32.7,8' },
+];
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.producersTitle')} description={t(lang, 'meta.producersDesc')} suffix="/producers/" jsonLd={collectionLd(lang, '/producers/', first24)}>
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'directory.title')}</h1>
+      <p class="lead">{t(lang, 'directory.lead')}</p>
+    </div>
+  </section>
+
+  <section class="band" aria-label={t(lang, 'directory.filtersTitle')}>
+    <div class="wrap">
+      <form id="filters-form" method="get" action="">
+        <details class="filters-details" open>
+          <summary>{t(lang, 'directory.filtersDetails')}</summary>
+          <p>
+            <label for="f-q">{t(lang, 'directory.qLabel')}</label>
+            <input id="f-q" name="q" type="search" placeholder={t(lang, 'directory.qPlaceholder')} autocomplete="off" />
+          </p>
+          <div class="filters-grid">
+            <p>
+              <label for="f-country">{t(lang, 'directory.countryLabel')}</label>
+              <select id="f-country" name="country">
+                <option value="">{t(lang, 'directory.allCountries')}</option>
+                {COUNTRY_CODES.map((code) => <option value={code}>{countryName(lang, code)}</option>)}
+              </select>
+            </p>
+            <p>
+              <label for="f-region">{t(lang, 'directory.regionLabel')}</label>
+              <select id="f-region" name="region">
+                <option value="">{t(lang, 'directory.allRegions')}</option>
+                {COUNTRY_CODES.map((code) => (
+                  <optgroup label={countryName(lang, code)} data-country={code}>
+                    {(regionsByCountry.get(code) ?? []).map((r) => <option value={r.nuts2_code} data-country={code}>{r.name}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+            </p>
+            <fieldset>
+              <legend>{t(lang, 'directory.validationLabel')}</legend>
+              {validationList.map((v) => (
+                <span class="check-row"><input type="checkbox" id={`v-${v}`} name="validation" value={v} /><label for={`v-${v}`}>{c.validation_mode[v]}</label></span>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>{t(lang, 'directory.speciesLabel')}</legend>
+              {speciesList.map((v) => (
+                <span class="check-row"><input type="checkbox" id={`s-${v}`} name="species" value={v} /><label for={`s-${v}`}>{c.species[v]}</label></span>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>{t(lang, 'directory.productLabel')}</legend>
+              {productList.map((v) => (
+                <span class="check-row"><input type="checkbox" id={`p-${v}`} name="product" value={v} /><label for={`p-${v}`}>{c.products[v]}</label></span>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>{t(lang, 'directory.modeLabel')}</legend>
+              {modeList.map((v) => (
+                <span class="check-row"><input type="checkbox" id={`m-${v}`} name="mode" value={v} /><label for={`m-${v}`}>{c.farming_modes[v]}</label></span>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>{t(lang, 'directory.directLabel')} / {t(lang, 'directory.onlineLabel')} / {t(lang, 'directory.deliveryLabel')}</legend>
+              <span class="check-row"><input type="checkbox" id="d-direct" name="direct" value="yes" /><label for="d-direct">{t(lang, 'directory.directLabel')}</label></span>
+              <span class="check-row"><input type="checkbox" id="d-online" name="online" value="yes" /><label for="d-online">{t(lang, 'directory.onlineLabel')}</label></span>
+              <span class="check-row"><input type="checkbox" id="d-delivery" name="delivery" value="yes" /><label for="d-delivery">{t(lang, 'directory.deliveryLabel')}</label></span>
+            </fieldset>
+            <fieldset>
+              <legend>{t(lang, 'directory.stayLabel')}</legend>
+              <span class="check-row"><input type="checkbox" id="d-stay" name="stay" value="yes" /><label for="d-stay">{t(lang, 'directory.stayLabel')}</label></span>
+              <p class="note">{t(lang, 'directory.stayTypeLabel')}</p>
+              {stayTypeList.map((v) => (
+                <span class="check-row"><input type="checkbox" id={`st-${v}`} name="stayType" value={v} /><label for={`st-${v}`}>{c.farm_stay_types[v]}</label></span>
+              ))}
+            </fieldset>
+          </div>
+          <ul class="chips" id="chips"></ul>
+          <p class="actions" style="margin-top:16px">
+            <button type="button" class="btn btn-secondary" id="clear-filters">{t(lang, 'directory.clearAll')}</button>
+          </p>
+        </details>
+      </form>
+
+      <div id="nearme" style="margin-top:24px">
+        <h2>{t(lang, 'directory.aroundMe')}</h2>
+        <p class="note">{t(lang, 'directory.aroundHint')}</p>
+        <p class="actions">
+          <label for="radius" class="visually-hidden">{t(lang, 'directory.radiusLabel')}</label>
+          <select id="radius" style="width:auto">
+            <option value="20">20 km</option>
+            <option value="50" selected>50 km</option>
+            <option value="100">100 km</option>
+          </select>
+          <button type="button" class="btn" id="nearme-btn">{t(lang, 'directory.aroundMe')}</button>
+          <button type="button" class="btn btn-secondary" id="pick-point">{t(lang, 'directory.pickPointBtn')}</button>
+          <button type="button" class="btn btn-secondary" id="try-larger" hidden>{t(lang, 'directory.tryLarger')}</button>
+        </p>
+        <p id="nearme-status" aria-live="polite"></p>
+      </div>
+
+      <p id="results-count" aria-live="polite">{t(lang, 'directory.resultsTpl', { count: first24.length })}</p>
+
+      <p class="view-toggle actions">
+        <button type="button" class="btn btn-secondary" id="view-map" aria-pressed="false">{t(lang, 'directory.mapBtn')}</button>
+        <button type="button" class="btn btn-secondary" id="view-list" aria-pressed="true">{t(lang, 'directory.listBtn')}</button>
+      </p>
+
+      <div class="directory-layout">
+        <div class="map-box" id="map-box">
+          <div>
+            <h2>{t(lang, 'directory.legendTitle')}</h2>
+            <ul class="legend">
+              {legendModes.map((m) => <li><span class={m.cls}>{c.validation_mode[m.mode]}</span></li>)}
+              <li><span class="stale">{t(lang, 'directory.legendStale')}</span></li>
+            </ul>
+            <p class="actions" style="margin-top:12px">
+              {shortcuts.map((s) => <button type="button" class="btn btn-secondary" data-flyto={s.fly}>{s.label}</button>)}
+            </p>
+          </div>
+          <div id="map" class="map-frame" role="application" aria-label={t(lang, 'directory.mapBtn')}>
+            <div id="map-fallback">
+              <p><strong>{t(lang, 'directory.mapLoading')}</strong></p>
+              <p class="actions">
+                <button type="button" class="btn" id="show-map">{t(lang, 'directory.showMap')}</button>
+              </p>
+            </div>
+          </div>
+          <p class="map-credits">{t(lang, 'directory.credits')}</p>
+          <noscript><p class="note">{t(lang, 'directory.mapErrorText')}</p></noscript>
+        </div>
+
+        <div id="list-box">
+          <ul class="grid" id="producer-list">
+            {first24.map((p) => <ProducerCard lang={lang} producer={p} />)}
+          </ul>
+          {first24.length === 0 && <p>{t(lang, 'home.newEmpty')}</p>}
+          <div id="no-results" hidden>
+            <h2>{t(lang, 'directory.noResultsTitle')}</h2>
+            <p>{t(lang, 'directory.noResultsText')}</p>
+            <p class="actions">
+              <button type="button" class="btn btn-secondary" id="remove-last">{t(lang, 'directory.removeLast')}</button>
+              <button type="button" class="btn btn-secondary" id="widen">{t(lang, 'directory.widen')}</button>
+              <a class="btn" href={`/{lang}/contribute/?kind=NEW_PRODUCER`}>{t(lang, 'directory.proposeFarmer')}</a>
+            </p>
+          </div>
+          <nav id="pagination" class="pagination" aria-label={t(lang, 'directory.filtersTitle')}></nav>
+        </div>
+      </div>
+
+      <div class="tray" id="compare-tray" hidden>
+        <span><span id="tray-count">0</span> / 4</span>
+        <a class="btn" id="compare-link" href={`/{lang}/compare/`}>{t(lang, 'directory.compare')}</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="dir-config" data-config={JSON.stringify(config)} hidden></div>
+</BaseLayout>
+
+<script>
+  import { initDirectory } from '../../../scripts/directory';
+  import { initCompareToggle } from '../../../scripts/compare-toggle';
+  initDirectory();
+  // Le module annuaire gère déjà le comparateur ; ce second appel est sans effet nuisible (synchro).
+  void initCompareToggle;
+</script>

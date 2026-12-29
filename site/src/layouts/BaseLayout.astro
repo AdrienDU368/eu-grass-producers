@@ -1,0 +1,72 @@
+---
+import '../styles/base.css';
+import SeoHead from '../components/SeoHead.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { SITE_NAME } from '../config/site';
+import { t } from '../lib/i18n';
+import { langPath } from '../lib/urls';
+
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+  suffix?: string;
+  noindex?: boolean;
+  jsonLd?: unknown;
+  ogType?: string;
+  bare?: boolean;
+}
+const { lang, title, description, suffix = '/', noindex = false, jsonLd, ogType, bare = false } = Astro.props as Props;
+const navItems = [
+  { href: langPath(lang, '/producers/'), label: t(lang, 'nav.producers'), key: '/producers/' },
+  { href: langPath(lang, '/methodology/'), label: t(lang, 'nav.methodology'), key: '/methodology/' },
+  { href: langPath(lang, '/glossary/'), label: t(lang, 'nav.glossary'), key: '/glossary/' },
+  { href: langPath(lang, '/observatory/'), label: t(lang, 'nav.observatory'), key: '/observatory/' },
+  { href: langPath(lang, '/contribute/'), label: t(lang, 'nav.contribute'), key: '/contribute/' },
+];
+const pathNow = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead lang={lang} title={title} description={description} suffix={suffix} noindex={noindex} jsonLd={jsonLd} ogType={ogType} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang, 'nav.skip')}</a>
+    {!bare && (
+      <>
+        <header class="masthead">
+          <div class="wrap">
+            <a class="wordmark" href={langPath(lang, '/')}>{SITE_NAME}</a>
+            <nav aria-label={SITE_NAME}>
+              {navItems.map((it) => (
+                <a href={it.href} aria-current={pathNow.includes(it.key) ? 'page' : undefined}>{it.label}</a>
+              ))}
+            </nav>
+            <LanguageSwitcher lang={lang} suffix={suffix} />
+          </div>
+        </header>
+      </>
+    )}
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && (
+      <footer class="footer">
+        <div class="wrap">
+          <p>
+            <a href={langPath(lang, '/privacy/')}>{t(lang, 'footer.privacy')}</a>
+            <a href={langPath(lang, '/legal/')}>{t(lang, 'footer.legal')}</a>
+            <a href={langPath(lang, '/robot/')}>{t(lang, 'footer.robot')}</a>
+            <a href={langPath(lang, '/badge/')}>{t(lang, 'footer.badge')}</a>
+            <a href={`${langPath(lang, '/contribute/')}?kind=IDEA`}>{t(lang, 'footer.idea')}</a>
+          </p>
+          <p class="note">{t(lang, 'footer.credits')}</p>
+          <p class="note">© {new Date().getFullYear()} {SITE_NAME}. {t(lang, 'producer.disclaimer')}</p>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>

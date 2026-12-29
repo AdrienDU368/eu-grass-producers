@@ -1,0 +1,13 @@
+{
+  "species": { "BOVIN": "Cattle (cows, steers, calves)", "OVIN": "Sheep", "CAPRIN": "Goats", "AUTRE_HERBIVORE": "Other herbivore" },
+  "products": { "VIANDE": "Meat", "LAIT": "Milk", "FROMAGE": "Cheese", "AUTRE_PRODUIT": "Other product" },
+  "farming_modes": { "PATURAGE_TOUTE_ANNEE": "Year-round grazing", "PATURAGE_SAISONNIER": "Seasonal grazing", "PATURAGE_TOURNANT": "Rotational grazing", "PRAIRIE_PERMANENTE": "Permanent pasture" },
+  "validation_mode": { "EXPLICIT_WEB_PROOF": "Published proof", "EMAIL_CONFIRMED": "Written statement from the farmer", "STRICT_LABEL_CERTIFIED": "Verified certification" },
+  "status": { "CANDIDATE": "Candidate", "PENDING_EMAIL": "Awaiting confirmation", "PUBLISHED": "Published", "REJECTED": "Rejected", "SUSPENDED": "Suspended" },
+  "tri_state": { "YES": "Yes", "NO": "No", "UNKNOWN": "Not specified" },
+  "farm_stay_types": { "CHAMBRE_HOTES": "Guest rooms", "GITE": "Self-catering cottage", "CAMPING": "Camping" },
+  "grain_policy": { "STRICTLY_FORBIDDEN": "Grains strictly forbidden", "TOLERATED_OR_ALLOWED": "Grains tolerated or allowed", "UNKNOWN": "Specification not yet checked" },
+  "email_verdict": { "CONFIRMED_100_GRASS": "Confirmed 100% grass-fed", "USES_GRAIN_REJECTED": "Grains used: rejected", "AMBIGUOUS_NEEDS_HUMAN": "Ambiguous: human review" },
+  "queue_status": { "TODO": "To explore", "IN_PROGRESS": "Exploration in progress", "COMPLETED": "Explored" },
+  "qualification_case": { "A": "Case A", "B": "Case B", "C": "Case C", "REVIEW": "Human review" }
+}

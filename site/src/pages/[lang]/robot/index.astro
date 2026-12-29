@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t, langStaticPaths } from '../../../lib/i18n';
+import { langPath } from '../../../lib/urls';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.robotTitle')} description={t(lang, 'meta.robotDesc')} suffix="/robot/">
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'robot.title')}</h1>
+      <p class="lead">{t(lang, 'robot.lead')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{t(lang, 'robot.whoTitle')}</h2>
+      <p>{t(lang, 'robot.whoText1')}</p>
+      <p>{t(lang, 'robot.whoText2')}</p>
+      <h2>{t(lang, 'robot.uaTitle')}</h2>
+      <p><code>EUGrassProducersBot/1.0 (+https://eu-grass-producers.eu/robot/)</code></p>
+      <p>{t(lang, 'robot.uaText')}</p>
+      <h2>{t(lang, 'robot.blockTitle')}</h2>
+      <p>{t(lang, 'robot.blockText')}</p>
+      <pre class="badge-code">{`User-agent: EUGrassProducersBot\nDisallow: /`}</pre>
+      <p>{t(lang, 'robot.respectsText')}</p>
+      <p>{t(lang, 'robot.contactText')} <a href={`${langPath(lang, '/contribute/')}?kind=IDEA`}>{t(lang, 'nav.contribute')}</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,13 @@
+{
+  "species": { "BOVIN": "Bovins (vaches, bœufs, veaux)", "OVIN": "Ovins (moutons)", "CAPRIN": "Caprins (chèvres)", "AUTRE_HERBIVORE": "Autre herbivore" },
+  "products": { "VIANDE": "Viande", "LAIT": "Lait", "FROMAGE": "Fromage", "AUTRE_PRODUIT": "Autre produit" },
+  "farming_modes": { "PATURAGE_TOUTE_ANNEE": "Pâturage toute l'année", "PATURAGE_SAISONNIER": "Pâturage saisonnier", "PATURAGE_TOURNANT": "Pâturage tournant", "PRAIRIE_PERMANENTE": "Prairie permanente" },
+  "validation_mode": { "EXPLICIT_WEB_PROOF": "Preuve publiée", "EMAIL_CONFIRMED": "Déclaration écrite du producteur", "STRICT_LABEL_CERTIFIED": "Certification vérifiée" },
+  "status": { "CANDIDATE": "Candidate", "PENDING_EMAIL": "En attente de confirmation", "PUBLISHED": "Publiée", "REJECTED": "Refusée", "SUSPENDED": "Suspendue" },
+  "tri_state": { "YES": "Oui", "NO": "Non", "UNKNOWN": "Non précisé" },
+  "farm_stay_types": { "CHAMBRE_HOTES": "Chambres d'hôtes", "GITE": "Gîte", "CAMPING": "Camping" },
+  "grain_policy": { "STRICTLY_FORBIDDEN": "Céréales strictement interdites", "TOLERATED_OR_ALLOWED": "Céréales tolérées ou autorisées", "UNKNOWN": "Cahier des charges pas encore contrôlé" },
+  "email_verdict": { "CONFIRMED_100_GRASS": "Confirmé 100 % herbe", "USES_GRAIN_REJECTED": "Céréales utilisées : refusé", "AMBIGUOUS_NEEDS_HUMAN": "Ambigu : relecture humaine" },
+  "queue_status": { "TODO": "À explorer", "IN_PROGRESS": "Exploration en cours", "COMPLETED": "Explorée" },
+  "qualification_case": { "A": "Cas A", "B": "Cas B", "C": "Cas C", "REVIEW": "Relecture humaine" }
+}

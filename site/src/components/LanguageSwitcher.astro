@@ -1,0 +1,13 @@
+---
+import { LANGUAGES } from '../config/site';
+import { langPath } from '../lib/urls';
+interface Props { lang: string; suffix?: string }
+const { lang, suffix = '/' } = Astro.props as Props;
+const native: Record<string, string> = { fr: 'Français', en: 'English', de: 'Deutsch', nl: 'Nederlands', es: 'Español', it: 'Italiano' };
+---
+<nav class="lang-links" aria-label={lang}>
+  {LANGUAGES.map((l) => (
+    <a href={langPath(l, suffix)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+  ))}
+  <span class="visually-hidden">{Object.values(native).join(', ')}</span>
+</nav>

@@ -1,0 +1,19 @@
+---
+import { formatDate, t } from '../lib/i18n';
+interface Props { lang: string; ev: any; pageLang?: string }
+const { lang, ev } = Astro.props as Props;
+const isEmail = ev.kind === 'EMAIL_CONFIRMED';
+const translated = ev.language && lang && ev.language !== lang;
+---
+<figure>
+  <blockquote lang={ev.language || undefined}>
+    <p>« {ev.quote} »</p>
+  </blockquote>
+  <figcaption class="note">
+    {isEmail ? t(lang, 'producer.writtenReply') : t(lang, 'producer.sourceLabel')}
+    {ev.label ? <> · {ev.label}</> : null}
+    {ev.url ? <> · <a href={ev.url} rel="noopener">{new URL(ev.url).hostname}</a></> : null}
+    {' · '}{formatDate(lang, ev.confirmed_at)}
+    {translated && <> · {t(lang, 'producer.autoTranslation')}</>}
+  </figcaption>
+</figure>

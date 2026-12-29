@@ -1,0 +1,13 @@
+{
+  "species": { "BOVIN": "Rinder (Kühe, Ochsen, Kälber)", "OVIN": "Schafe", "CAPRIN": "Ziegen", "AUTRE_HERBIVORE": "Andere Pflanzenfresser" },
+  "products": { "VIANDE": "Fleisch", "LAIT": "Milch", "FROMAGE": "Käse", "AUTRE_PRODUIT": "Anderes Produkt" },
+  "farming_modes": { "PATURAGE_TOUTE_ANNEE": "Ganzjährige Weide", "PATURAGE_SAISONNIER": "Saisonale Weide", "PATURAGE_TOURNANT": "Rotationsweide", "PRAIRIE_PERMANENTE": "Dauergrünland" },
+  "validation_mode": { "EXPLICIT_WEB_PROOF": "Veröffentlichter Nachweis", "EMAIL_CONFIRMED": "Schriftliche Erklärung des Erzeugers", "STRICT_LABEL_CERTIFIED": "Geprüfte Zertifizierung" },
+  "status": { "CANDIDATE": "Kandidat", "PENDING_EMAIL": "Bestätigung ausstehend", "PUBLISHED": "Veröffentlicht", "REJECTED": "Abgelehnt", "SUSPENDED": "Ausgesetzt" },
+  "tri_state": { "YES": "Ja", "NO": "Nein", "UNKNOWN": "Nicht angegeben" },
+  "farm_stay_types": { "CHAMBRE_HOTES": "Gästezimmer", "GITE": "Ferienwohnung", "CAMPING": "Camping" },
+  "grain_policy": { "STRICTLY_FORBIDDEN": "Getreide streng verboten", "TOLERATED_OR_ALLOWED": "Getreide toleriert oder erlaubt", "UNKNOWN": "Lastenheft noch nicht geprüft" },
+  "email_verdict": { "CONFIRMED_100_GRASS": "Als 100 % grasgefüttert bestätigt", "USES_GRAIN_REJECTED": "Getreide verwendet: abgelehnt", "AMBIGUOUS_NEEDS_HUMAN": "Mehrdeutig: menschliche Prüfung" },
+  "queue_status": { "TODO": "Zu erkunden", "IN_PROGRESS": "Erkundung läuft", "COMPLETED": "Erkundet" },
+  "qualification_case": { "A": "Fall A", "B": "Fall B", "C": "Fall C", "REVIEW": "Menschliche Prüfung" }
+}

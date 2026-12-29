@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../lib/i18n';
+import { langPath } from '../lib/urls';
+const lang = 'fr';
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.notFoundTitle')} description={t(lang, 'meta.notFoundDesc')} suffix="/404/" noindex={true}>
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'errors.notFoundTitle')}</h1>
+      <p class="lead">{t(lang, 'errors.notFoundText')}</p>
+      <p class="actions">
+        <a class="btn" href={langPath(lang, '/producers/')}>{t(lang, 'errors.goDirectory')}</a>
+        <a class="btn btn-secondary" href={langPath(lang, '/')}>{t(lang, 'nav.home')}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

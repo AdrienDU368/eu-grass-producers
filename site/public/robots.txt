@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://eu-grass-producers.eu/sitemap-index.xml

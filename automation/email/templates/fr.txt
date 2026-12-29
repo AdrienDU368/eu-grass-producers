@@ -1,0 +1,26 @@
+Objet : Question sur l'alimentation de vos animaux [Ref: #EGP-{producer_id}]
+
+Bonjour,
+
+EU Grass Producers est un annuaire gratuit des élevages européens nourris uniquement
+à l'herbe et au foin. Nous avons découvert {farm_name} sur {source_url}, où
+votre adresse e-mail est publiée.
+
+Avant toute publication, pourriez-vous répondre à trois questions, par une phrase chacune ?
+
+1. Vos animaux sont-ils engraissés aux céréales avant leur abattage ?
+2. Reçoivent-ils, à un autre moment de leur vie, des céréales, du maïs (ensilage compris),
+   du soja ou des aliments concentrés ?
+3. Leur alimentation se compose-t-elle uniquement d'herbe, de foin ou d'ensilage d'herbe
+   (sel et minéraux acceptés) ?
+   Merci de préciser les espèces concernées.
+
+Sans réponse de votre part, rien ne sera publié et nous ne vous relancerons pas.
+Votre réponse pourra être citée sur votre fiche, avec sa date.
+
+Vous connaissez d'autres éleveurs 100 % herbe ? Leur nom ou leur site nous aiderait.
+
+Pour ne plus être contacté ou demander l'effacement de vos données, répondez « STOP ».
+Origine et utilisation des données : {privacy_url}
+
+{responsible_name}, EU Grass Producers

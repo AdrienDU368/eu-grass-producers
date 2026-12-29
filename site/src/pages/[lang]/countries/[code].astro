@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProducerCard from '../../../components/ProducerCard.astro';
+import { t, countryName, langStaticPaths } from '../../../lib/i18n';
+import { byCountry, COUNTRY_CODES } from '../../../lib/data';
+import { collectionLd } from '../../../lib/jsonld';
+import { langPath } from '../../../lib/urls';
+
+export function getStaticPaths() {
+  return langStaticPaths().flatMap(({ params }) =>
+    COUNTRY_CODES.map((code) => ({ params: { lang: params.lang, code } })),
+  );
+}
+const { lang, code } = Astro.params as { lang: string; code: string };
+const farms = byCountry(code);
+const noindex = farms.length === 0;
+// Page statique : toutes les fermes du pays en HTML (06 §9). Le contrôle de
+// budget bloque la publication si une page pays devenait trop lourde.
+const slice = farms;
+const cn = countryName(lang, code);
+---
+<BaseLayout
+  lang={lang}
+  title={t(lang, 'meta.countryTitleTpl', { country: cn })}
+  description={t(lang, 'meta.countryDescTpl', { country: cn })}
+  suffix={`/countries/${code}/`}
+  noindex={noindex}
+  jsonLd={farms.length ? collectionLd(lang, `/countries/${code}/`, farms) : undefined}
+>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li><a href={langPath(lang, '/')}>{t(lang, 'common.homeCrumb')}</a></li>
+      <li aria-current="page">{cn}</li>
+    </ol>
+  </nav>
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{cn}</h1>
+      <p class="lead">{t(lang, 'meta.countryDescTpl', { country: cn })}</p>
+      <p><span class="stat">{farms.length}</span></p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      {farms.length === 0 ? (
+        <p>{t(lang, 'home.exploringTitle')} — {t(lang, 'home.newEmpty')}</p>
+      ) : (
+        <>
+          <ul class="grid">{slice.map((p) => <ProducerCard lang={lang} producer={p} />)}</ul>
+        </>
+      )}
+      <p class="actions">
+        <a class="btn btn-secondary" href={`${langPath(lang, '/producers/')}?country=${code}`}>{t(lang, 'directory.viewFarmTpl', { name: cn })}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCompareToggle } from '../../../scripts/compare-toggle';
+  initCompareToggle();
+</script>

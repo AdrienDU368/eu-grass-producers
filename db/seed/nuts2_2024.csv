@@ -1,0 +1,245 @@
+nuts2_code,country_code,name,languages
+AT11,AT,Burgenland,de
+AT12,AT,Niederösterreich,de
+AT13,AT,Wien,de
+AT21,AT,Kärnten,de
+AT22,AT,Steiermark,de
+AT31,AT,Oberösterreich,de
+AT32,AT,Salzburg,de
+AT33,AT,Tirol,de
+AT34,AT,Vorarlberg,de
+BE10,BE,Région de Bruxelles-Capitale/ Brussels Hoofdstedelijk Gewest,fr
+BE21,BE,Prov. Antwerpen,nl
+BE22,BE,Prov. Limburg (BE),nl
+BE23,BE,Prov. Oost-Vlaanderen,nl
+BE24,BE,Prov. Vlaams-Brabant,nl
+BE25,BE,Prov. West-Vlaanderen,nl
+BE31,BE,Prov. Brabant wallon,fr
+BE32,BE,Prov. Hainaut,fr
+BE33,BE,Prov. Liège,fr|de
+BE34,BE,Prov. Luxembourg (BE),fr
+BE35,BE,Prov. Namur,fr
+BG31,BG,Severozapaden,bg
+BG32,BG,Severen tsentralen,bg
+BG33,BG,Severoiztochen,bg
+BG34,BG,Yugoiztochen,bg
+BG41,BG,Yugozapaden,bg
+BG42,BG,Yuzhen tsentralen,bg
+CY00,CY,Kýpros,el|en
+CZ01,CZ,Praha,cs
+CZ02,CZ,Střední Čechy,cs
+CZ03,CZ,Jihozápad,cs
+CZ04,CZ,Severozápad,cs
+CZ05,CZ,Severovýchod,cs
+CZ06,CZ,Jihovýchod,cs
+CZ07,CZ,Střední Morava,cs
+CZ08,CZ,Moravskoslezsko,cs
+DE11,DE,Stuttgart,de
+DE12,DE,Karlsruhe,de
+DE13,DE,Freiburg,de
+DE14,DE,Tübingen,de
+DE21,DE,Oberbayern,de
+DE22,DE,Niederbayern,de
+DE23,DE,Oberpfalz,de
+DE24,DE,Oberfranken,de
+DE25,DE,Mittelfranken,de
+DE26,DE,Unterfranken,de
+DE27,DE,Schwaben,de
+DE30,DE,Berlin,de
+DE40,DE,Brandenburg,de
+DE50,DE,Bremen,de
+DE60,DE,Hamburg,de
+DE71,DE,Darmstadt,de
+DE72,DE,Gießen,de
+DE73,DE,Kassel,de
+DE80,DE,Mecklenburg-Vorpommern,de
+DE91,DE,Braunschweig,de
+DE92,DE,Hannover,de
+DE93,DE,Lüneburg,de
+DE94,DE,Weser-Ems,de
+DEA1,DE,Düsseldorf,de
+DEA2,DE,Köln,de
+DEA3,DE,Münster,de
+DEA4,DE,Detmold,de
+DEA5,DE,Arnsberg,de
+DEB1,DE,Koblenz,de
+DEB2,DE,Trier,de
+DEB3,DE,Rheinhessen-Pfalz,de
+DEC0,DE,Saarland,de
+DED2,DE,Dresden,de
+DED4,DE,Chemnitz,de
+DED5,DE,Leipzig,de
+DEE0,DE,Sachsen-Anhalt,de
+DEF0,DE,Schleswig-Holstein,de
+DEG0,DE,Thüringen,de
+DK01,DK,Hovedstaden,da
+DK02,DK,Sjælland,da
+DK03,DK,Syddanmark,da
+DK04,DK,Midtjylland,da
+DK05,DK,Nordjylland,da
+EE00,EE,Eesti,et
+ES11,ES,Galicia,es|gl
+ES12,ES,Principado de Asturias,es
+ES13,ES,Cantabria,es
+ES21,ES,País Vasco,es|eu
+ES22,ES,Comunidad Foral de Navarra,es
+ES23,ES,La Rioja,es
+ES24,ES,Aragón,es
+ES30,ES,Comunidad de Madrid,es
+ES41,ES,Castilla y León,es
+ES42,ES,Castilla-La Mancha,es
+ES43,ES,Extremadura,es
+ES51,ES,Cataluña,es|ca
+ES52,ES,Comunitat Valenciana,es
+ES53,ES,Illes Balears,es
+ES61,ES,Andalucía,es
+ES62,ES,Región de Murcia,es
+ES63,ES,Ciudad de Ceuta,es
+ES64,ES,Ciudad de Melilla,es
+ES70,ES,Canarias,es
+FI19,FI,Länsi-Suomi,fi|sv
+FI1B,FI,Helsinki-Uusimaa,fi|sv
+FI1C,FI,Etelä-Suomi,fi|sv
+FI1D,FI,Pohjois- ja Itä-Suomi,fi|sv
+FI20,FI,Åland,sv
+FR10,FR,Ile-de-France,fr
+FRB0,FR,Centre — Val de Loire,fr
+FRC1,FR,Bourgogne,fr
+FRC2,FR,Franche-Comté,fr
+FRD1,FR,Basse-Normandie,fr
+FRD2,FR,Haute-Normandie,fr
+FRE1,FR,Nord-Pas de Calais,fr
+FRE2,FR,Picardie,fr
+FRF1,FR,Alsace,fr
+FRF2,FR,Champagne-Ardenne,fr
+FRF3,FR,Lorraine,fr
+FRG0,FR,Pays de la Loire,fr
+FRH0,FR,Bretagne,fr
+FRI1,FR,Aquitaine,fr
+FRI2,FR,Limousin,fr
+FRI3,FR,Poitou-Charentes,fr
+FRJ1,FR,Languedoc-Roussillon,fr
+FRJ2,FR,Midi-Pyrénées,fr
+FRK1,FR,Auvergne,fr
+FRK2,FR,Rhône-Alpes,fr
+FRL0,FR,Provence-Alpes-Côte d’Azur,fr
+FRM0,FR,Corse,fr
+FRY1,FR,Guadeloupe,fr
+FRY2,FR,Martinique,fr
+FRY3,FR,Guyane,fr
+FRY4,FR,La Réunion,fr
+FRY5,FR,Mayotte,fr
+EL30,GR,Attiki,el
+EL41,GR,Voreio Aigaio,el
+EL42,GR,Notio Aigaio,el
+EL43,GR,Kriti,el
+EL51,GR,"Anatoliki Makedonia, Thraki",el
+EL52,GR,Kentriki Makedonia,el
+EL53,GR,Dytiki Makedonia,el
+EL54,GR,Ipeiros,el
+EL61,GR,Thessalia,el
+EL62,GR,Ionia Nisia,el
+EL63,GR,Dytiki Elláda,el
+EL64,GR,Sterea Elláda,el
+EL65,GR,Peloponnisos,el
+HR02,HR,Panonska Hrvatska,hr
+HR03,HR,Jadranska Hrvatska,hr
+HR05,HR,Grad Zagreb,hr
+HR06,HR,Sjeverna Hrvatska,hr
+HU11,HU,Budapest,hu
+HU12,HU,Pest,hu
+HU21,HU,Közép-Dunántúl,hu
+HU22,HU,Nyugat-Dunántúl,hu
+HU23,HU,Dél-Dunántúl,hu
+HU31,HU,Észak-Magyarország,hu
+HU32,HU,Észak-Alföld,hu
+HU33,HU,Dél-Alföld,hu
+IE04,IE,Northern and Western,en|ga
+IE05,IE,Southern,en|ga
+IE06,IE,Eastern and Midland,en|ga
+ITC1,IT,Piemonte,it
+ITC2,IT,Valle d’Aosta/Vallée d’Aoste,it
+ITC3,IT,Liguria,it
+ITC4,IT,Lombardia,it
+ITF1,IT,Abruzzo,it
+ITF2,IT,Molise,it
+ITF3,IT,Campania,it
+ITF4,IT,Puglia,it
+ITF5,IT,Basilicata,it
+ITF6,IT,Calabria,it
+ITG1,IT,Sicilia,it
+ITG2,IT,Sardegna,it
+ITH1,IT,Provincia Autonoma di Bolzano/Bozen,it|de
+ITH2,IT,Provincia Autonoma di Trento,it
+ITH3,IT,Veneto,it
+ITH4,IT,Friuli-Venezia Giulia,it
+ITH5,IT,Emilia-Romagna,it
+ITI1,IT,Toscana,it
+ITI2,IT,Umbria,it
+ITI3,IT,Marche,it
+ITI4,IT,Lazio,it
+LT01,LT,Sostinės regionas,lt
+LT02,LT,Vidurio ir vakarų Lietuvos regionas,lt
+LU00,LU,Luxembourg,fr|de
+LV00,LV,Latvija,lv
+MT00,MT,Malta,en|mt
+NL11,NL,Groningen,nl
+NL12,NL,Friesland (NL),nl
+NL13,NL,Drenthe,nl
+NL21,NL,Overijssel,nl
+NL22,NL,Gelderland,nl
+NL23,NL,Flevoland,nl
+NL32,NL,Noord-Holland,nl
+NL34,NL,Zeeland,nl
+NL35,NL,Utrecht,nl
+NL36,NL,Zuid-Holland,nl
+NL41,NL,Noord-Brabant,nl
+NL42,NL,Limburg (NL),nl
+PL21,PL,Małopolskie,pl
+PL22,PL,Śląskie,pl
+PL41,PL,Wielkopolskie,pl
+PL42,PL,Zachodniopomorskie,pl
+PL43,PL,Lubuskie,pl
+PL51,PL,Dolnośląskie,pl
+PL52,PL,Opolskie,pl
+PL61,PL,Kujawsko-pomorskie,pl
+PL62,PL,Warmińsko-mazurskie,pl
+PL63,PL,Pomorskie,pl
+PL71,PL,Łódzkie,pl
+PL72,PL,Świętokrzyskie,pl
+PL81,PL,Lubelskie,pl
+PL82,PL,Podkarpackie,pl
+PL84,PL,Podlaskie,pl
+PL91,PL,Warszawski stołeczny,pl
+PL92,PL,Mazowiecki regionalny,pl
+PT11,PT,Norte,pt
+PT15,PT,Algarve,pt
+PT19,PT,Centro (PT),pt
+PT1A,PT,Grande Lisboa,pt
+PT1B,PT,Península de Setúbal,pt
+PT1C,PT,Alentejo,pt
+PT1D,PT,Oeste e Vale do Tejo,pt
+PT20,PT,Região Autónoma dos Açores,pt
+PT30,PT,Região Autónoma da Madeira,pt
+RO11,RO,Nord-Vest,ro
+RO12,RO,Centru,ro
+RO21,RO,Nord-Est,ro
+RO22,RO,Sud-Est,ro
+RO31,RO,Sud-Muntenia,ro
+RO32,RO,Bucureşti-Ilfov,ro
+RO41,RO,Sud-Vest Oltenia,ro
+RO42,RO,Vest,ro
+SE11,SE,Stockholm,sv
+SE12,SE,Östra Mellansverige,sv
+SE21,SE,Småland med öarna,sv
+SE22,SE,Sydsverige,sv
+SE23,SE,Västsverige,sv
+SE31,SE,Norra Mellansverige,sv
+SE32,SE,Mellersta Norrland,sv
+SE33,SE,Övre Norrland,sv
+SI03,SI,Vzhodna Slovenija,sl
+SI04,SI,Zahodna Slovenija,sl
+SK01,SK,Bratislavský kraj,sk
+SK02,SK,Západné Slovensko,sk
+SK03,SK,Stredné Slovensko,sk
+SK04,SK,Východné Slovensko,sk

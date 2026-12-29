@@ -1,0 +1,13 @@
+{
+  "species": { "BOVIN": "Bovinos (vacas, bueyes, terneros)", "OVIN": "Ovinos (ovejas)", "CAPRIN": "Caprinos (cabras)", "AUTRE_HERBIVORE": "Otro herbívoro" },
+  "products": { "VIANDE": "Carne", "LAIT": "Leche", "FROMAGE": "Queso", "AUTRE_PRODUIT": "Otro producto" },
+  "farming_modes": { "PATURAGE_TOUTE_ANNEE": "Pastoreo todo el año", "PATURAGE_SAISONNIER": "Pastoreo estacional", "PATURAGE_TOURNANT": "Pastoreo rotativo", "PRAIRIE_PERMANENTE": "Pradera permanente" },
+  "validation_mode": { "EXPLICIT_WEB_PROOF": "Prueba publicada", "EMAIL_CONFIRMED": "Declaración escrita del productor", "STRICT_LABEL_CERTIFIED": "Certificación verificada" },
+  "status": { "CANDIDATE": "Candidata", "PENDING_EMAIL": "A la espera de confirmación", "PUBLISHED": "Publicada", "REJECTED": "Rechazada", "SUSPENDED": "Suspendida" },
+  "tri_state": { "YES": "Sí", "NO": "No", "UNKNOWN": "No especificado" },
+  "farm_stay_types": { "CHAMBRE_HOTES": "Habitaciones de huéspedes", "GITE": "Casa rural", "CAMPING": "Camping" },
+  "grain_policy": { "STRICTLY_FORBIDDEN": "Cereales estrictamente prohibidos", "TOLERATED_OR_ALLOWED": "Cereales tolerados o permitidos", "UNKNOWN": "Pliego aún no revisado" },
+  "email_verdict": { "CONFIRMED_100_GRASS": "Confirmado 100 % hierba", "USES_GRAIN_REJECTED": "Usa cereales: rechazado", "AMBIGUOUS_NEEDS_HUMAN": "Ambiguo: revisión humana" },
+  "queue_status": { "TODO": "Por explorar", "IN_PROGRESS": "Exploración en curso", "COMPLETED": "Explorada" },
+  "qualification_case": { "A": "Caso A", "B": "Caso B", "C": "Caso C", "REVIEW": "Revisión humana" }
+}

@@ -1,0 +1,26 @@
+Onderwerp: Vraag over de voeding van uw dieren [Ref: #EGP-{producer_id}]
+
+Hallo,
+
+EU Grass Producers is een gratis gids van Europese veehouderijen die uitsluitend
+met gras en hooi worden gevoerd. Wij vonden {farm_name} op {source_url}, waar
+uw e-mailadres is gepubliceerd.
+
+Vóór publicatie vragen wij u drie vragen te beantwoorden, elk in één zin:
+
+1. Worden uw dieren vóór de slacht met granen afgemest?
+2. Krijgen zij op een ander moment in hun leven granen, maïs (inclusief kuilvoer),
+   soja of krachtvoer?
+3. Bestaat hun voeding uitsluitend uit gras, hooi of graskuil (zout en mineralen toegestaan)?
+   Vermeld welke diersoorten het betreft.
+
+Zonder antwoord van uw kant wordt er niets gepubliceerd en zullen wij u niet opnieuw benaderen.
+Uw antwoord kan met datum op uw vermelding worden geciteerd.
+
+Kent u andere 100 % grasgevoerde boeren? Hun naam of website zou ons helpen.
+
+Om niet meer gecontacteerd te worden of verwijdering van uw gegevens te vragen,
+antwoordt u met "STOP".
+Herkomst en gebruik van gegevens: {privacy_url}
+
+{responsible_name}, EU Grass Producers

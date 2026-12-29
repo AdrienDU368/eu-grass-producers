@@ -1,0 +1,27 @@
+Betreff: Frage zur Fütterung Ihrer Tiere [Ref: #EGP-{producer_id}]
+
+Hallo,
+
+EU Grass Producers ist ein kostenloses Verzeichnis europäischer Viehhaltungen,
+die ausschließlich mit Gras und Heu gefüttert werden. Wir haben {farm_name} auf
+{source_url} gefunden, wo Ihre E-Mail-Adresse veröffentlicht ist.
+
+Vor jeder Veröffentlichung bitten wir Sie, drei Fragen mit je einem Satz zu beantworten:
+
+1. Werden Ihre Tiere vor der Schlachtung mit Getreide gemästet?
+2. Erhalten sie zu einem anderen Zeitpunkt ihres Lebens Getreide, Mais (einschließlich
+   Silage), Soja oder Kraftfutter?
+3. Besteht ihre Fütterung ausschließlich aus Gras, Heu oder Grassilage
+   (Salz und Mineralien sind akzeptiert)?
+   Bitte nennen Sie die betroffenen Tierarten.
+
+Ohne Antwort von Ihnen wird nichts veröffentlicht, und wir werden nicht nachfragen.
+Ihre Antwort kann mit Datum auf Ihrem Eintrag zitiert werden.
+
+Kennen Sie andere 100-%-Grasfütterungs-Betriebe? Ihr Name oder ihre Website würde uns helfen.
+
+Wenn Sie nicht mehr kontaktiert werden möchten oder die Löschung Ihrer Daten wünschen,
+antworten Sie mit „STOP".
+Herkunft und Verwendung der Daten: {privacy_url}
+
+{responsible_name}, EU Grass Producers

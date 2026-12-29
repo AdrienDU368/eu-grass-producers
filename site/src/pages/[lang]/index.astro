@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProducerCard from '../../components/ProducerCard.astro';
+import ProgressBar from '../../components/ProgressBar.astro';
+import { t, countryName, formatDate, formatNumber, langStaticPaths } from '../../lib/i18n';
+import { STATS, DETAIL_PRODUCERS, COUNTRY_CODES, countByCountry, countByRegion, REGIONS } from '../../lib/data';
+import { websiteOrgLd } from '../../lib/jsonld';
+import { langPath } from '../../lib/urls';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const published = STATS.published_total ?? DETAIL_PRODUCERS.length;
+const countries = countByCountry();
+const countriesCovered = Object.values(countries).filter((n) => n > 0).length;
+const regionsCovered = Object.keys(countByRegion()).length;
+const total = STATS.regions_total || 244;
+const explored = STATS.regions_explored ?? 0;
+const newest = DETAIL_PRODUCERS.slice(0, 6);
+const regionName = (code: string) => REGIONS.find((r) => r.nuts2_code === code)?.name ?? code;
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.homeTitle')} description={t(lang, 'meta.homeDesc')} suffix="/" jsonLd={websiteOrgLd(lang)}>
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'home.title')}</h1>
+      <p class="lead">{t(lang, 'home.lead')}</p>
+      <p class="actions">
+        <a class="btn" href={langPath(lang, '/producers/')}>{t(lang, 'home.findFarmer')}</a>
+        <a class="btn btn-secondary" href={`${langPath(lang, '/producers/')}#nearme`}>{t(lang, 'home.aroundMe')}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="band" aria-label={t(lang, 'home.validated')}>
+    <div class="wrap">
+      <div class="grid">
+        <p><span class="stat">{formatNumber(lang, published)}</span>{t(lang, 'home.validated')}</p>
+        <p><span class="stat">{formatNumber(lang, countriesCovered)}</span>{t(lang, 'home.countriesCovered')}</p>
+        <p><span class="stat">{formatNumber(lang, regionsCovered)}</span>{t(lang, 'home.regionsCovered')}</p>
+      </div>
+      {(STATS.by_validation_mode && Object.keys(STATS.by_validation_mode).length > 0) && (
+        <p class="note">
+          {Object.entries(STATS.by_validation_mode).map(([mode, n]) => `${mode}: ${n}`).join(' · ')}
+        </p>
+      )}
+      {published === 0 && (
+        <div class="card" style="margin-top:24px">
+          <h2>{t(lang, 'home.exploringTitle')}</h2>
+          <p>{t(lang, 'home.exploringText')}</p>
+          <p><span class="stat">0</span></p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="band band-teal" aria-label={t(lang, 'home.exploredCount', { explored, total })}>
+    <div class="wrap">
+      <h2>{t(lang, 'home.exploredCount', { explored: formatNumber(lang, explored), total: formatNumber(lang, total) })}</h2>
+      <ProgressBar explored={explored} total={total} label={t(lang, 'home.exploredCount', { explored, total })} />
+      <p>{t(lang, 'home.exploredNote')}</p>
+      <h3>{t(lang, 'home.byCountry')}</h3>
+      <p>
+        {COUNTRY_CODES.map((c) => `${countryName(lang, c)}: ${formatNumber(lang, typeof (STATS.by_country?.[c]) === 'number' ? (STATS.by_country[c] as number) : countries[c] ?? 0)}`).join(' · ')}
+      </p>
+      <h3>{t(lang, 'home.byRegion')}</h3>
+      <p>
+        {Object.keys(countByRegion()).length === 0 ? t(lang, 'common.notSpecified') : Object.entries(countByRegion()).map(([code, n]) => `${regionName(code)}: ${n}`).join(' · ')}
+      </p>
+    </div>
+  </section>
+
+  <section class="band band-soft">
+    <div class="wrap">
+      <h2>{t(lang, 'home.newTitle')}</h2>
+      {newest.length === 0 ? <p>{t(lang, 'home.newEmpty')}</p> : (
+        <ul class="grid">{newest.map((p) => <ProducerCard lang={lang} producer={p} />)}</ul>
+      )}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{t(lang, 'home.methodTitle')}</h2>
+      <div class="grid">
+        <article class="card"><h3>{t(lang, 'home.step1T')}</h3><p>{t(lang, 'home.step1B')}</p></article>
+        <article class="card"><h3>{t(lang, 'home.step2T')}</h3><p>{t(lang, 'home.step2B')}</p></article>
+        <article class="card"><h3>{t(lang, 'home.step3T')}</h3><p>{t(lang, 'home.step3B')}</p></article>
+      </div>
+      <p><a href={langPath(lang, '/methodology/')}>{t(lang, 'home.methodLink')}</a></p>
+    </div>
+  </section>
+
+  <section class="band band-forest">
+    <div class="wrap">
+      <h2>{t(lang, 'home.farmerTitle')}</h2>
+      <p>{t(lang, 'home.farmerText')}</p>
+      <p class="actions">
+        <a class="btn" href={`${langPath(lang, '/contribute/')}?kind=NEW_PRODUCER`}>{t(lang, 'home.propose')}</a>
+        <a class="btn" href={`${langPath(lang, '/contribute/')}?kind=REGISTER_MY_FARM`}>{t(lang, 'home.register')}</a>
+      </p>
+      {STATS.generated_at && <p class="note" style="color:inherit">{t(lang, 'home.updatedOn', { date: formatDate(lang, STATS.generated_at) })}</p>}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Boutons Comparer (cartes) : petit script commun, localStorage uniquement.
+  const KEY = 'egp-compare';
+  const read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch { return []; } };
+  const write = (v: string[]) => localStorage.setItem(KEY, JSON.stringify(v.slice(0, 4)));
+  const sync = () => document.querySelectorAll<HTMLButtonElement>('[data-compare]').forEach((b) => {
+    const on = read().includes(b.dataset.compare ?? '');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-compare]');
+    if (!b || !b.dataset.compare) return;
+    const cur = read();
+    const slug = b.dataset.compare;
+    write(cur.includes(slug) ? cur.filter((s) => s !== slug) : [...cur, slug]);
+    sync();
+  });
+  sync();
+</script>

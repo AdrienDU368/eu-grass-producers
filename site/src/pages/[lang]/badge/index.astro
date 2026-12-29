@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t, langStaticPaths } from '../../../lib/i18n';
+import { SITE_URL } from '../../../config/site';
+import { DETAIL_PRODUCERS } from '../../../lib/data';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const exampleSlug = DETAIL_PRODUCERS[0]?.slug ?? 'votre-ferme';
+const code = `<a href="${SITE_URL}/en/producers/${exampleSlug}/" rel="nofollow">
+  <img src="${SITE_URL}/badges/${exampleSlug}.svg" width="180" height="60"
+       alt="Verified 100% Grass-Fed — Zero Grain, EU Grass Producers">
+</a>
+<small>Reflects evidence collected by the directory. Not an official certification.</small>`;
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.badgeTitle')} description={t(lang, 'meta.badgeDesc')} suffix="/badge/">
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'badge.title')}</h1>
+      <p class="lead">{t(lang, 'badge.lead')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{t(lang, 'badge.howTitle')}</h2>
+      <p>{t(lang, 'badge.howText')}</p>
+      <p set:html={`<img src="/badges/${exampleSlug}.svg" width="180" height="60" alt="Verified 100% Grass-Fed — Zero Grain" />`} />
+      <h2>{t(lang, 'badge.codeTitle')}</h2>
+      <pre class="badge-code">{code}</pre>
+      <p>{t(lang, 'badge.phrase')}</p>
+      <p>{t(lang, 'badge.noPromise')}</p>
+      <p class="note">{t(lang, 'badge.suspendedText')}</p>
+    </div>
+  </section>
+</BaseLayout>

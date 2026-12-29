@@ -1,0 +1,7 @@
+---
+import { codeLabel } from '../lib/i18n';
+interface Props { lang: string; mode: string | null | undefined }
+const { lang, mode } = Astro.props as Props;
+const cls = mode === 'EXPLICIT_WEB_PROOF' ? 'proof proof-web' : mode === 'EMAIL_CONFIRMED' ? 'proof proof-email' : mode === 'STRICT_LABEL_CERTIFIED' ? 'proof proof-label' : 'proof';
+---
+{mode && <p><span class={cls}>{codeLabel(lang, 'validation_mode', mode)}</span></p>}

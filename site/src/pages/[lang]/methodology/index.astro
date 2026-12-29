@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t, langStaticPaths } from '../../../lib/i18n';
+import { langPath } from '../../../lib/urls';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ title: t(lang, `methodology.p${n}t`), body: t(lang, `methodology.p${n}b`) }));
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.methodologyTitle')} description={t(lang, 'meta.methodologyDesc')} suffix="/methodology/">
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'methodology.title')}</h1>
+      <p class="lead">{t(lang, 'methodology.lead')}</p>
+      <p>{t(lang, 'methodology.intro')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      {points.map((pt) => (
+        <article>
+          <h2>{pt.title}</h2>
+          <p>{pt.body}</p>
+        </article>
+      ))}
+      <p>{t(lang, 'methodology.closing')}</p>
+      <p><a href={langPath(lang, '/glossary/')}>{t(lang, 'glossary.title')}</a></p>
+    </div>
+  </section>
+</BaseLayout>

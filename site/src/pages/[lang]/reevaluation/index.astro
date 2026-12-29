@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t, langStaticPaths } from '../../../lib/i18n';
+import { TURNSTILE_SITE_KEY } from '../../../config/site';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.reevaluationTitle')} description={t(lang, 'meta.reevaluationDesc')} suffix="/reevaluation/">
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'reevaluation.title')}</h1>
+      <p class="lead">{t(lang, 'reevaluation.lead')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <form id="reevaluation-form" class="form-card" method="post" action="/api/feedback" data-thanks={t(lang, 'reevaluation.thanks')} data-error={t(lang, 'contribute.errorText')} data-honor-error={t(lang, 'reevaluation.honorError')}>
+        <p>
+          <label for="r-slug">{t(lang, 'contribute.slugLabel')}</label>
+          <input id="r-slug" name="slug" type="text" />
+        </p>
+        <p>
+          <label for="r-farm_name">{t(lang, 'contribute.farmNameLabel')}</label>
+          <input id="r-farm_name" name="farm_name" type="text" />
+        </p>
+        <p>
+          <label for="r-message">{t(lang, 'contribute.messageLabel')}</label>
+          <textarea id="r-message" name="message" maxlength="4000"></textarea>
+        </p>
+        <p>
+          <label for="r-contact">{t(lang, 'contribute.contactLabel')}</label>
+          <input id="r-contact" name="contact" type="email" />
+        </p>
+        <p class="check-row">
+          <input type="checkbox" id="honor" required />
+          <label for="honor">{t(lang, 'reevaluation.honorLabel')}</label>
+        </p>
+        <p class="honeypot" aria-hidden="true">
+          <label for="r-website">{t(lang, 'contribute.honeypotLabel')}</label>
+          <input id="r-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </p>
+        <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div>
+        <p id="form-status" role="status"></p>
+        <p><button class="btn" type="submit">{t(lang, 'reevaluation.submit')}</button></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initReevaluationForm } from '../../../scripts/forms';
+  initReevaluationForm();
+</script>

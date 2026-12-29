@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t, langStaticPaths } from '../../../lib/i18n';
+import { glossaryLd } from '../../../lib/jsonld';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const readOn = '2026-12-29';
+const terms = [
+  { key: 'grassfed', url: 'https://eur-lex.europa.eu/eli/reg/2018/848/oj' },
+  { key: 'openair', url: 'https://eur-lex.europa.eu/eli/reg/2018/848/oj' },
+  { key: 'organic', url: 'https://eur-lex.europa.eu/eli/reg/2018/848/oj' },
+  { key: 'cornsilage', url: 'https://eur-lex.europa.eu/eli/reg/2018/848/oj' },
+  { key: 'hundred', url: 'https://eur-lex.europa.eu/eli/reg/1169/2011/oj' },
+].map((x) => ({
+  term: t(lang, `glossary.${x.key}Term`),
+  guarantees: t(lang, `glossary.${x.key}Guarantees`),
+  allows: t(lang, `glossary.${x.key}Allows`),
+  url: x.url,
+  srcKey: x.key,
+}));
+const ldTerms = terms.map((x) => ({ term: x.term, definition: `${x.guarantees} ${x.allows}`, url: x.url }));
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.glossaryTitle')} description={t(lang, 'meta.glossaryDesc')} suffix="/glossary/" jsonLd={glossaryLd(lang, ldTerms)}>
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'glossary.title')}</h1>
+      <p class="lead">{t(lang, 'glossary.lead')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      {terms.map((x) => (
+        <article>
+          <h2>{x.term}</h2>
+          <h3>{t(lang, 'glossary.guaranteeLabel')}</h3>
+          <p>{x.guarantees}</p>
+          <h3>{t(lang, 'glossary.allowsLabel')}</h3>
+          <p>{x.allows}</p>
+          <p class="note">
+            {t(lang, 'glossary.sourceLabel')}: <a href={x.url} rel="noopener">{x.srcKey === 'hundred' ? t(lang, 'glossary.sourceEuInfo') : t(lang, 'glossary.sourceEuBio')}</a>
+            {' · '}{t(lang, 'glossary.readOnTpl', { date: readOn })}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

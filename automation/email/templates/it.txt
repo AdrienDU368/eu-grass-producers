@@ -1,0 +1,27 @@
+Oggetto: Domanda sull'alimentazione dei vostri animali [Ref: #EGP-{producer_id}]
+
+Buongiorno,
+
+EU Grass Producers è una directory gratuita degli allevamenti europei nutriti
+unicamente con erba e fieno. Abbiamo scoperto {farm_name} su {source_url}, dove
+il vostro indirizzo e-mail è pubblicato.
+
+Prima di qualsiasi pubblicazione, potreste rispondere a tre domande, una frase ciascuna?
+
+1. I vostri animali vengono ingrassati con cereali prima della macellazione?
+2. Ricevono, in un altro momento della loro vita, cereali, mais (insilato compreso),
+   soia o mangimi concentrati?
+3. La loro alimentazione è composta unicamente da erba, fieno o insilato d'erba
+   (sale e minerali accettati)?
+   Indicate le specie interessate.
+
+Senza una vostra risposta, non verrà pubblicato nulla e non vi ricontatteremo.
+La vostra risposta potrà essere citata sulla vostra scheda, con la sua data.
+
+Conoscete altri allevatori 100 % erba? Il loro nome o il loro sito ci aiuterebbe.
+
+Per non essere più contattati o per chiedere la cancellazione dei vostri dati,
+rispondete "STOP".
+Origine e utilizzo dei dati: {privacy_url}
+
+{responsible_name}, EU Grass Producers

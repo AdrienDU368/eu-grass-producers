@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EvidenceBlock from '../../../components/EvidenceBlock.astro';
+import ValidationBadge from '../../../components/ValidationBadge.astro';
+import FreshnessBadge from '../../../components/FreshnessBadge.astro';
+import ProducerCard from '../../../components/ProducerCard.astro';
+import { t, codeLabel, countryName, formatDate, langStaticPaths } from '../../../lib/i18n';
+import { DETAIL_PRODUCERS } from '../../../lib/data';
+import { producerLd } from '../../../lib/jsonld';
+import { countryPath, langPath } from '../../../lib/urls';
+import { FRESHNESS_STRINGS } from '../../../lib/freshness-text';
+import { SITE_URL } from '../../../config/site';
+
+export function getStaticPaths() {
+  return langStaticPaths().flatMap(({ params }) =>
+    DETAIL_PRODUCERS.map((p) => ({ params: { lang: params.lang, slug: p.slug }, props: { producer: p } })),
+  );
+}
+const { lang, slug } = Astro.params as { lang: string; slug: string };
+const p = (Astro.props as any).producer ?? DETAIL_PRODUCERS.find((x) => x.slug === slug);
+if (!p) return new Response(null, { status: 404 });
+const nearby = DETAIL_PRODUCERS.filter((x) => x.slug !== p.slug && (x.nuts2_code && x.nuts2_code === p.nuts2_code)).slice(0, 6);
+const title = `${p.farm_name} : ${(p.species ?? []).map((s: string) => codeLabel(lang, 'species', s)).join(', ') || t(lang, 'common.notSpecified')} 100 % ${t(lang, 'common.unknown') === 'Non précisé' ? 'herbe' : 'grass'}, ${p.region_name ?? countryName(lang, p.country_code)}`.slice(0, 90);
+const desc = `${p.farm_name} — ${[p.commune, p.region_name, countryName(lang, p.country_code)].filter(Boolean).join(', ')}. ${(p.species ?? []).map((s: string) => codeLabel(lang, 'species', s)).join(', ')}. ${t(lang, 'producer.disclaimer')}`.slice(0, 210);
+const rev = (s: string) => [...s].reverse().join('');
+const tri = (v: string) => v === 'YES' ? t(lang, 'common.yes') : v === 'NO' ? t(lang, 'common.no') : t(lang, 'common.notSpecified');
+const listCodes = (arr: string[], fam: string) => (arr?.length ? arr.map((c) => codeLabel(lang, fam, c)).join(', ') : t(lang, 'common.notSpecified'));
+const salesPoints = (p.sales_points ?? []).map((s: any) => [s.name, s.address].filter(Boolean).join(' — ')).filter(Boolean);
+const directionsUrl = p.lat != null && p.lng != null ? `https://www.openstreetmap.org/directions?to=${p.lat}%2C${p.lng}` : null;
+const mapLink = `${langPath(lang, '/producers/')}?country=${p.country_code}${p.nuts2_code ? `&region=${p.nuts2_code}` : ''}`;
+---
+<BaseLayout lang={lang} title={title} description={desc} suffix={`/producers/${p.slug}/`} jsonLd={producerLd(lang, p)} ogType="profile">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li><a href={langPath(lang, '/')}>{t(lang, 'common.homeCrumb')}</a></li>
+      <li><a href={countryPath(lang, p.country_code)}>{countryName(lang, p.country_code)}</a></li>
+      {p.region_name && <li><a href={countryPath(lang, p.country_code)}>{p.region_name}</a></li>}
+      <li aria-current="page">{p.farm_name}</li>
+    </ol>
+  </nav>
+
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{p.farm_name}</h1>
+      <p class="lead">{[p.commune, p.region_name, countryName(lang, p.country_code)].filter(Boolean).join(' · ')}</p>
+      <p>{listCodes(p.species, 'species')}{p.species_other ? ` (${p.species_other})` : ''}</p>
+      <ValidationBadge lang={lang} mode={p.validation_mode} />
+      <FreshnessBadge lang={lang} iso={p.last_verified_at} />
+      {p.stock_out_until && <p><span class="stale">{t(lang, 'producer.stockOutTpl', { date: formatDate(lang, p.stock_out_until) })}</span></p>}
+      <p class="note">{t(lang, 'producer.publishedOnTpl', { date: formatDate(lang, p.published_at) })}</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{t(lang, 'producer.whyTitle')}</h2>
+      <p>{t(lang, 'producer.evidenceIntro')}</p>
+      {(p.evidence ?? []).map((ev: any) => <EvidenceBlock lang={lang} ev={ev} />)}
+      {(p.evidence ?? []).length === 0 && <p>{t(lang, 'common.notSpecified')}</p>}
+      {p.translations?.[lang]?.label_names && <p>{t(lang, 'producer.labelsTitle')}: {p.translations[lang].label_names}</p>}
+    </div>
+  </section>
+
+  <section class="band band-soft">
+    <div class="wrap">
+      <h2>{t(lang, 'producer.rearingTitle')}</h2>
+      <dl class="facts">
+        <dt>{t(lang, 'producer.breeds')}</dt><dd>{p.breeds?.length ? p.breeds.join(', ') : t(lang, 'common.notSpecified')}</dd>
+        <dt>{t(lang, 'producer.diet')}</dt><dd>{p.diet_details || t(lang, 'common.notSpecified')}</dd>
+        <dt>{t(lang, 'producer.grazing')}</dt><dd>{p.grazing_practices || t(lang, 'common.notSpecified')}</dd>
+        <dt>{t(lang, 'producer.modes')}</dt><dd>{listCodes(p.farming_modes, 'farming_modes')}</dd>
+        <dt>{t(lang, 'producer.finishing')}</dt><dd>{p.finishing_protocol || t(lang, 'common.notSpecified')}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{t(lang, 'producer.productsTitle')}</h2>
+      <dl class="facts">
+        <dt>{t(lang, 'compare.rowProducts')}</dt><dd>{listCodes(p.products, 'products')}{p.products_other ? ` (${p.products_other})` : ''}</dd>
+        <dt>{t(lang, 'producer.directSale')}</dt><dd>{tri(p.direct_sale)}</dd>
+        <dt>{t(lang, 'producer.onlineOrder')}</dt><dd>{tri(p.online_order)}</dd>
+        <dt>{t(lang, 'producer.delivery')}</dt><dd>{tri(p.delivery)}{p.delivery_info ? ` — ${p.delivery_info}` : ''}</dd>
+        <dt>{t(lang, 'producer.salesPoints')}</dt><dd>{salesPoints.length ? salesPoints.join(' · ') : t(lang, 'common.notSpecified')}</dd>
+        <dt>{t(lang, 'producer.openingHours')}</dt><dd>{p.opening_hours || t(lang, 'common.notSpecified')}</dd>
+      </dl>
+
+      <h2>{t(lang, 'producer.stayTitle')}</h2>
+      <p>{p.farm_stay === 'YES' ? t(lang, 'producer.stayYes') : p.farm_stay === 'NO' ? t(lang, 'producer.stayNo') : t(lang, 'producer.stayUnknown')}</p>
+      {p.farm_stay === 'YES' && (p.farm_stay_types?.length > 0) && (
+        <p>{t(lang, 'producer.stayTypes')}: {listCodes(p.farm_stay_types, 'farm_stay_types')}</p>
+      )}
+      {p.farm_stay_url && <p><a href={p.farm_stay_url} rel="noopener">{t(lang, 'producer.bookStay')}</a></p>}
+    </div>
+  </section>
+
+  <section class="band band-tint">
+    <div class="wrap">
+      <h2>{t(lang, 'producer.contactTitle')}</h2>
+      <dl class="facts">
+        <dt>{t(lang, 'producer.addressLabel')}</dt>
+        <dd>{[p.address, p.postal_code, p.commune].filter(Boolean).join(', ') || t(lang, 'common.notSpecified')}</dd>
+        <dt>{t(lang, 'producer.websiteLabel')}</dt>
+        <dd>{p.website_url ? <a href={p.website_url} rel="noopener">{p.website_url}</a> : t(lang, 'common.notSpecified')}</dd>
+        <dt>{t(lang, 'producer.phoneLabel')}</dt>
+        <dd>
+          {p.public_phone ? (
+            <>
+              <span data-rev={rev(p.public_phone)} data-kind="tel">{p.public_phone.slice(0, 2)}…</span>
+              <noscript>{p.public_phone}</noscript>
+            </>
+          ) : t(lang, 'common.notSpecified')}
+        </dd>
+        <dt>{t(lang, 'producer.emailLabel')}</dt>
+        <dd>
+          {p.public_email ? (
+            <>
+              <span data-rev={rev(p.public_email)} data-kind="email">{p.public_email.slice(0, 2)}…</span>
+              <noscript>{p.public_email}</noscript>
+            </>
+          ) : t(lang, 'common.notSpecified')}
+        </dd>
+      </dl>
+      <p class="actions">
+        <a class="btn btn-secondary" href={mapLink}>{t(lang, 'producer.viewOnMap')}</a>
+        {directionsUrl && <a class="btn btn-secondary" href={directionsUrl} rel="noopener">{t(lang, 'producer.directions')}</a>}
+      </p>
+
+      <h2>{t(lang, 'producer.traceTitle')}</h2>
+      <dl class="facts">
+        <dt>{t(lang, 'producer.lastAudit')}</dt>
+        <dd><span data-freshness={p.last_verified_at ?? ''}>{formatDate(lang, p.last_verified_at)}</span></dd>
+        <dt>{t(lang, 'producer.lastWritten')}</dt>
+        <dd>{formatDate(lang, p.last_written_confirmation_at)}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band-teal">
+    <div class="wrap">
+      <h2>{t(lang, 'producer.actionsTitle')}</h2>
+      <p class="actions">
+        <button type="button" class="btn" data-compare={p.slug} aria-pressed="false">{t(lang, 'producer.compareBtn')}</button>
+        <a class="btn btn-secondary" href={`${langPath(lang, '/contribute/')}?kind=${encodeURIComponent('CRITERIA_BREACH')}&slug=${encodeURIComponent(p.slug)}`}>{t(lang, 'producer.reportBtn')}</a>
+        <a class="btn btn-secondary" href={`${langPath(lang, '/farmer/update/')}?slug=${encodeURIComponent(p.slug)}`}>{t(lang, 'producer.updateBtn')}</a>
+      </p>
+      <h2>{t(lang, 'producer.helpTitle')}</h2>
+      <p>
+        <a href={langPath(lang, '/methodology/')}>{t(lang, 'producer.helpMethod')}</a>
+        {' · '}
+        <a href={langPath(lang, '/glossary/')}>{t(lang, 'producer.helpGlossary')}</a>
+        {' · '}
+        <a href={countryPath(lang, p.country_code)}>{t(lang, 'producer.countryLinkTpl', { country: countryName(lang, p.country_code) })}</a>
+      </p>
+      <p class="note">{t(lang, 'producer.disclaimer')}</p>
+      <p class="note"><a href={`/badges/${p.slug}.svg`}>{`/badges/${p.slug}.svg`}</a> · <a href={langPath(lang, '/badge/')}>{t(lang, 'footer.badge')}</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{t(lang, 'producer.nearbyTitle')}</h2>
+      {nearby.length === 0 ? <p>{t(lang, 'producer.nearbyEmpty')}</p> : (
+        <ul class="grid">{nearby.map((x) => <ProducerCard lang={lang} producer={x} />)}</ul>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ fresh: FRESHNESS_STRINGS(lang), siteUrl: SITE_URL }}>
+  import { initCompareToggle } from '../../../scripts/compare-toggle';
+  initCompareToggle();
+  // Fraîcheur calculée dans le navigateur, date complète déjà dans le HTML.
+  document.querySelectorAll('[data-freshness]').forEach((el) => {
+    const iso = el.getAttribute('data-freshness');
+    if (!iso) return;
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return;
+    const days = Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+    const text = days === 0 ? fresh.today : days === 1 ? fresh.yesterday : fresh.tpl.split('{days}').join(String(days));
+    el.textContent = text;
+  });
+  // Contact anti-aspiration : valeur inversée dans le DOM, repli <noscript> lisible.
+  document.querySelectorAll<HTMLElement>('[data-rev]').forEach((el) => {
+    const plain = [...(el.getAttribute('data-rev') ?? '')].reverse().join('');
+    if (!plain) return;
+    el.textContent = plain;
+    if (el.getAttribute('data-kind') === 'email') {
+      const a = document.createElement('a');
+      a.href = `mailto:${plain}`;
+      a.textContent = plain;
+      el.replaceWith(a);
+    } else if (el.getAttribute('data-kind') === 'tel') {
+      const a = document.createElement('a');
+      a.href = `tel:${plain.replace(/[\s.-]/g, '')}`;
+      a.textContent = plain;
+      let parent = el.parentElement;
+      el.replaceWith(a);
+      void parent; void siteUrl;
+    }
+  });
+</script>

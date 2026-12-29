@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t, langStaticPaths } from '../../../lib/i18n';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const sections = [1, 2, 3].map((n) => ({ title: t(lang, `legal.s${n}t`), body: t(lang, `legal.s${n}b`) }));
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.legalTitle')} description={t(lang, 'meta.legalDesc')} suffix="/legal/">
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'legal.title')}</h1>
+      <p class="lead">{t(lang, 'legal.lead')}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      {sections.map((s) => (<article><h2>{s.title}</h2><p>{s.body}</p></article>))}
+    </div>
+  </section>
+</BaseLayout>

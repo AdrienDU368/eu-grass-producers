@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t, countryName, formatDate, formatNumber, langStaticPaths } from '../../../lib/i18n';
+import { STATS, COUNTRY_CODES, countryStatsEntry } from '../../../lib/data';
+import { observatoryLd } from '../../../lib/jsonld';
+
+export function getStaticPaths() { return langStaticPaths(); }
+const { lang } = Astro.params as { lang: string };
+const analysed = STATS.analysed_total ?? 0;
+const published = STATS.published_total ?? 0;
+const share = analysed > 0 ? Math.round((published / analysed) * 100) : 0;
+const rows = COUNTRY_CODES.map((code) => ({ code, ...countryStatsEntry(code) }));
+const insufficientGlobal = analysed < 30;
+---
+<BaseLayout lang={lang} title={t(lang, 'meta.observatoryTitle')} description={t(lang, 'meta.observatoryDesc')} suffix="/observatory/" jsonLd={observatoryLd(lang, analysed, published)}>
+  <section class="band band-warm">
+    <div class="wrap">
+      <h1 class="rule">{t(lang, 'observatory.title')}</h1>
+      <p class="lead">{t(lang, 'observatory.lead')}</p>
+      <div class="grid">
+        <p><span class="stat">{formatNumber(lang, analysed)}</span>{t(lang, 'observatory.analysedLabel')}</p>
+        <p><span class="stat">{formatNumber(lang, published)}</span>{t(lang, 'observatory.publishedLabel')}</p>
+        <p><span class="stat">{formatNumber(lang, share)} %</span>{t(lang, 'observatory.shareLabel')}</p>
+      </div>
+      <p>{t(lang, 'observatory.disclaimer')}</p>
+      {insufficientGlobal && <p class="error" role="status">{t(lang, 'observatory.insufficient')}</p>}
+      {STATS.generated_at && <p class="note">{t(lang, 'observatory.updatedLabel')}: {formatDate(lang, STATS.generated_at)}</p>}
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{t(lang, 'observatory.countriesTitle')}</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t(lang, 'observatory.countryLabel')}</th>
+              <th scope="col">{t(lang, 'observatory.analysedCol')}</th>
+              <th scope="col">{t(lang, 'observatory.publishedCol')}</th>
+              <th scope="col">{t(lang, 'observatory.rateCol')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{countryName(lang, r.code)}</th>
+                <td>{formatNumber(lang, r.analysed)}</td>
+                <td>{formatNumber(lang, r.published)}</td>
+                <td>{r.analysed < 30 ? t(lang, 'observatory.insufficient').split(' :')[0] : `${r.analysed > 0 ? Math.round((r.published / r.analysed) * 100) : 0} %`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="actions">
+        <a class="btn" href="/data/observatory.csv" download>{t(lang, 'observatory.downloadCsv')}</a>
+        <a class="btn btn-secondary" href="/data/observatory.svg" download>{t(lang, 'observatory.downloadSvg')}</a>
+      </p>
+      <p class="note">{t(lang, 'observatory.sourceNote')}</p>
+    </div>
+  </section>
+</BaseLayout>
