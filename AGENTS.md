@@ -8,8 +8,8 @@ Avant d'écrire la moindre ligne de code, lis intégralement les 6 fichiers dans
 - **Apparence :** `06_design.md` fait seul autorité. Aucune police externe, aucune ombre, aucun dégradé, aucune couleur hors des variables de `base.css`.
 
 ## 2. ORGANISATION DES AGENTS & RÔLES
-- **Agent `plan` (DeepSeek V4.1 Flash 1214) :** Architecte principal. Vérifie la cohérence des specs dans `/specs/`, verrouille le schéma SQL (`db/migrations/0001_init.sql`) et les modèles Pydantic/TypeScript, puis audite les tests.
-- **Agent `build` (Meta Muse Ember 1.1) :** Exécutant volume. Implémente le site statique (`site/` avec Astro 7 + MapLibre + `base.css`), le Worker Cloudflare (`worker/`), les robots Python (`automation/`), les traductions des 6 langues de départ (`fr`, `en`, `de`, `nl`, `es`, `it`) et la suite de tests.
+- **Agent `guide` (DeepSeek V4.1 Flash, principal, démarre par défaut) :** Chef de projet. Lit AGENTS.md et les 6 specs, vérifie leur cohérence, verrouille le schéma SQL (`db/migrations/0001_init.sql`) et les modèles Pydantic/TypeScript, écrit `/specs/tasks.md`, confie l'écriture du code à `build`, puis audite chaque lot terminé et les tests.
+- **Agent `build` (Meta Muse Ember 1.1, sous-agent appelé par `guide`) :** Exécutant volume. Implémente le site statique (`site/` avec Astro 7 + MapLibre + `base.css`), le Worker Cloudflare (`worker/`), les robots Python (`automation/`), les traductions des 6 langues de départ (`fr`, `en`, `de`, `nl`, `es`, `it`) et la suite de tests.
 
 ## 3. RÈGLES MÉTIER & BON SENS (R1 À R20 — TOLÉRANCE ZÉRO)
 - **Critère absolu (R2, R3) :** Uniquement des élevages européens nourris **100 % herbe et foin (ensilage d'herbe, sel et minéraux admis), 0 % céréales, zéro ensilage de maïs, zéro soja, zéro concentré**, toute la vie, finition comprise.

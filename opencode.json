@@ -1,15 +1,18 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "default_agent": "guide",
   "model": "opencode/deepseek-v4.1-flash-free",
   "small_model": "opencode/muse-ember-1.1-free",
   "agent": {
-    "plan": {
-      "description": "Architecte : lit les specs, verrouille le schéma SQL et les modèles, audite les tests",
+    "guide": {
+      "description": "Chef de projet : lit AGENTS.md et les specs, écrit les tâches, confie l'écriture du code à build",
+      "mode": "primary",
       "model": "opencode/deepseek-v4.1-flash-free",
       "steps": 300
     },
     "build": {
       "description": "Exécutant : site Astro et MapLibre, Worker Cloudflare, robots Python, 6 langues, tests",
+      "mode": "subagent",
       "model": "opencode/muse-ember-1.1-free",
       "steps": 300
     }
